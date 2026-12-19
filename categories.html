@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | Zanzibar University E-Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/categories.css">
+
+    <!-- E-Library AI Assistant styles -->
+    <link rel="stylesheet" href="assets/css/chatbot.css">
+    
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header scrolled">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <div class="brand-text">
+                    <span class="brand-title" data-i18n="brand.university">Zanzibar University</span>
+                    <span class="brand-sub" data-i18n="brand.library">E-Library</span>
+                </div>
+            </a>
+            <div class="header-actions">
+                <button class="lang-btn" id="langToggle" title="Switch language">
+                    <i class="bi bi-globe"></i> <span>EN</span>
+                </button>
+                <a href="auth/signin.html" class="btn btn-outline" data-i18n="nav.signIn">Sign In</a>
+                <a href="auth/signup.html" class="btn btn-primary" data-i18n="nav.signUp">Sign Up</a>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIDEBAR MENU -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <span class="brand-title" data-i18n="brand.short">ZU E-Library</span>
+            </a>
+            <button class="close-btn" id="closeMenu" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="bi bi-house"></i> <span data-i18n="nav.home">Home</span></a>
+            <a href="about.html"><i class="bi bi-info-circle"></i> <span data-i18n="nav.about">About Library</span></a>
+            <a href="explore.html"><i class="bi bi-journal-bookmark"></i> <span data-i18n="nav.explore">Explore Books</span></a>
+            <a href="categories.html" class="active"><i class="bi bi-grid"></i> <span data-i18n="nav.categories">Categories</span></a>
+            <a href="services.html"><i class="bi bi-calendar-event"></i> <span data-i18n="nav.services">Library Services</span></a>
+            <a href="ai.html"><i class="bi bi-robot"></i> <span data-i18n="nav.ai">Study with AI</span> <span class="badge-new" data-i18n="nav.new">New</span></a>
+            <a href="contact.html"><i class="bi bi-envelope"></i> <span data-i18n="nav.contact">Contact Us</span></a>
+            <div class="nav-divider"></div>
+            <a href="auth/signin.html"><i class="bi bi-box-arrow-in-right"></i> <span data-i18n="nav.signIn">Sign In</span></a>
+            <a href="auth/signup.html"><i class="bi bi-person-plus"></i> <span data-i18n="nav.createAccount">Create Account</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <i class="bi bi-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="category-hero">
+            <div class="container text-center reveal">
+                <span class="hero-subtitle" data-i18n="categories.subtitle">Browse By Interest</span>
+                <h1 class="hero-title">
+                    <span data-i18n="categories.title">Explore Zanzibar University</span><br>
+                    <span data-i18n="categories.titleSpan">Library Categories</span>
+                </h1>
+                <p class="hero-description" data-i18n="categories.desc">Find your next great read by exploring our carefully curated academic categories — from Islamic Studies to Marine Science, Literature to Technology.</p>
+
+                <!-- Live Search -->
+                <div class="search-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="categorySearch" data-i18n-placeholder="categories.searchPlaceholder" placeholder="Search for a category (e.g., Islamic Studies, Business, Science)...">
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES GRID -->
+        <section class="categories-section">
+            <div class="container">
+                <div class="category-grid" id="categoryGrid">
+
+                    <!-- 1: Islamic Studies -->
+                    <div class="category-card tilt-card reveal" data-name="Islamic Studies">
+                        <div class="card-glow"></div>
+                        <div class="card-icon icon-green">
+                            <i class="bi bi-moon-stars"></i>
+                        </div>
+                        <h3 data-i18n="categories.catIslamic">Islamic Studies</h3>
+                        <p data-i18n="categories.catIslamicDesc">Qur'anic sciences, Hadith, Fiqh, and Islamic thought.</p>
+                        <div class="card-footer">
+                            <span class="book-count"><i class="bi bi-book"></i> 1,850 <span data-i18n="categories.bookCount">Books</span></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- 2: Education -->
+                    <div class="category-card tilt-card reveal" data-name="Education">
+                        <div class="card-glow"></div>
+                        <div class="card-icon icon-blue">
+                            <i class="bi bi-mortarboard"></i>
+                        </div>
+                        <h3 data-i18n="categories.catEducation">Education</h3>
+                        <p data-i18n="categories.catEducationDesc">Pedagogy, curriculum studies, and teaching methodologies.</p>
+                        <div class="card-footer">
+                            <span class="book-count"><i class="bi bi-book"></i> 1,240 <span data-i18n="categories.bookCount">Books</span></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- 3: Business & Finance -->
+                    <div class="category-card tilt-card reveal" data-name="Business and Finance">
+                        <div class="card-glow"></div>
+                        <div class="card-icon icon-gold">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h3 data-i18n="categories.catBusiness">Business &amp; Finance</h3>
+                        <p data-i18n="categories.catBusinessDesc">Management, entrepreneurship, accounting, and Islamic finance.</p>
+                        <div class="card-footer">
+                            <span class="book-count"><i class="bi bi-book"></i> 1,420 <span data-i18n="categories.bookCount">Books</span></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- 4: Law & Shariah -->
+                    <div class="category-card tilt-card reveal" data-name="Law and Shariah">
+                        <div class="card-glow"></div>
+                        <div class="card-icon icon-indigo">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3 data-i18n="categories.catLaw">Law &amp; Shariah</h3>
+                        <p data-i18n="categories.catLawDesc">Constitutional law, civil law, and Islamic jurisprudence.</p>
+                        <div class="card-footer">
+                            <span class="book-count"><i class="bi bi-book"></i> 760 <span data-i18n="categories.bookCount">Books</span></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- 5: Computer Science & IT -->
+                    <div class="category-card tilt-card reveal" data-name="Computer Science and IT">
+                        <div class="card-glow"></div>
+                        <div class="card-icon icon-cyan">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+                        <h3 data-i18n="categories.catCS">Computer Science &amp; IT</h3>
+                        <p data-i18n="categories.catCSDesc">Programming, algorithms, networking, and artificial intelligence.</p>
+                        <div class="card-footer">
+                            <span class="book-count"><i class="bi bi-book"></i> 640 <span data-i18n="categories.bookCount">Books</span></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- 6: Science -->
+                    <div class="category-card tilt-card reveal" data-name="Science">
+                        <div class="card-glow"></div>
+                        <div class="card-icon icon-teal">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+                        <h3 data-i18n="categories.catScience">Science</h3>
+                        <p data-i18n="categories.catScienceDesc">Physics, chemistry, biology, and environmental studies.</p>
+                        <div class="card-footer">
+                            <span class="book-count"><i class="bi bi-book"></i> 1,450 <span data-i18n="categories.bookCount">Books</span></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- 7: Marine & Environmental Studies -->
+                    <div class="category-card tilt-card reveal" data-name="Marine and Environmental Studies">
+                        <div class="card-glow"></div>
+                        <div class="card-icon icon-blue">
+                            <i class="bi bi-water"></i>
+                        </div>
+                        <h3 data-i18n="categories.catMarine">Marine &amp; Environmental Studies</h3>
+                        <p data-i18n="categories.catMarineDesc">Indian Ocean ecosystems, marine biology, and sustainability.</p>
+                        <div class="card-footer">
+                            <span class="book-count"><i class="bi bi-book"></i> 380 <span data-i18n="categories.bookCount">Books</span></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- 8: Medicine & Health Sciences -->
+                    <div class="category-card tilt-card reveal" data-name="Medicine and Health Sciences">
+                        <div class="card-glow"></div>
+                        <div class="card-icon icon-red">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                        <h3 data-i18n="categories.catMedicine">Medicine &amp; Health Sciences</h3>
+                        <p data-i18n="categories.catMedicineDesc">Public health, nursing, clinical medicine, and pharmacy.</p>
+                        <div class="card-footer">
+                            <span class="book-count"><i class="bi bi-book"></i> 920 <span data-i18n="categories.bookCount">Books</span></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- 9: Literature & Languages -->
+                    <div class="category-card tilt-card reveal" data-name="Literature and Languages">
+                        <div class="card-glow"></div>
+                        <div class="card-icon icon-purple">
+                            <i class="bi bi-book-half"></i>
+                        </div>
+                        <h3 data-i18n="categories.catLiterature">Literature &amp; Languages</h3>
+                        <p data-i18n="categories.catLiteratureDesc">Kiswahili literature, English, Arabic, and African writing.</p>
+                        <div class="card-footer">
+                            <span class="book-count"><i class="bi bi-book"></i> 2,100 <span data-i18n="categories.bookCount">Books</span></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                    <!-- 10: History & Heritage -->
+                    <div class="category-card tilt-card reveal" data-name="History and Heritage">
+                        <div class="card-glow"></div>
+                        <div class="card-icon icon-brown">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+                        <h3 data-i18n="categories.catHistory">History &amp; Heritage</h3>
+                        <p data-i18n="categories.catHistoryDesc">Zanzibar, East Africa, the Swahili coast, and world civilizations.</p>
+                        <div class="card-footer">
+                            <span class="book-count"><i class="bi bi-book"></i> 980 <span data-i18n="categories.bookCount">Books</span></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <i class="bi bi-search"></i>
+                    <h3 data-i18n="categories.noCategories">No categories found</h3>
+                    <p data-i18n="categories.noCategoriesDesc">Try searching for a different keyword.</p>
+                    <button class="empty-clear-btn" id="emptyClearBtn">
+                        <i class="bi bi-x-lg"></i> <span data-i18n="categories.clearSearch">Clear Search</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SIGN-IN REQUIRED MODAL -->
+    <div class="lock-modal-overlay" id="lockModal">
+        <div class="lock-modal" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+            <button class="lock-modal-close" id="lockModalClose" aria-label="Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="lock-modal-icon">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+
+            <h2 id="lockTitle" data-i18n="categories.lockTitle">Sign In Required</h2>
+            <p class="lock-modal-desc" id="lockModalDesc" data-i18n="categories.lockDesc">
+                Please sign in to your Zanzibar University account to browse books in this category.
+            </p>
+
+            <div class="lock-modal-category" id="lockModalCategory">
+                <div class="lock-modal-category-icon" id="lockModalCategoryIcon">
+                    <i class="bi bi-grid"></i>
+                </div>
+                <div>
+                    <strong id="lockModalCategoryName">—</strong>
+                    <span id="lockModalCategoryCount">—</span>
+                </div>
+            </div>
+
+            <div class="lock-modal-benefits">
+                <div class="lock-benefit"><i class="bi bi-check2-circle"></i> <span data-i18n="categories.lockBenefit1">Full access to 10,000+ resources</span></div>
+                <div class="lock-benefit"><i class="bi bi-check2-circle"></i> <span data-i18n="categories.lockBenefit2">Read across all ZU categories</span></div>
+                <div class="lock-benefit"><i class="bi bi-check2-circle"></i> <span data-i18n="categories.lockBenefit3">Save highlights, notes &amp; bookmarks</span></div>
+                <div class="lock-benefit"><i class="bi bi-check2-circle"></i> <span data-i18n="categories.lockBenefit4">Use the AI Study Assistant</span></div>
+            </div>
+
+            <div class="lock-modal-actions">
+                <a href="auth/signin.html" class="btn btn-outline">
+                    <i class="bi bi-box-arrow-in-right"></i> <span data-i18n="nav.signIn">Sign In</span>
+                </a>
+                <a href="auth/signup.html" class="btn btn-primary">
+                    <i class="bi bi-person-plus"></i> <span data-i18n="nav.createAccount">Create Account</span>
+                </a>
+            </div>
+
+            <p class="lock-modal-footnote">
+                <i class="bi bi-info-circle"></i> <span data-i18n="categories.lockFootnote">Accounts are free for all Zanzibar University students and staff.</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <i class="bi bi-book-half"></i>
+                    <span class="brand-title" data-i18n="brand.short">ZU E-Library</span>
+                </a>
+                <p data-i18n="footer.about">Zanzibar University Digital Library — Chemchemi ya Maarifa. Empowering students and researchers with open access to knowledge.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                <a href="index.html" data-i18n="nav.home">Home</a>
+                <a href="about.html" data-i18n="nav.about">About Library</a>
+                <a href="explore.html" data-i18n="nav.explore">Explore Books</a>
+                <a href="categories.html" data-i18n="nav.categories">Categories</a>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.support">Support</h4>
+                <a href="contact.html" data-i18n="nav.contact">Contact Us</a>
+                <a href="#" data-i18n="footer.helpCenter">Help Center</a>
+                <a href="#" data-i18n="footer.terms">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer.copyright">&copy; 2024 Zanzibar University E-Library. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script order: main → i18n → page-specific → loader -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/categories.js"></script>
+    <script src="assets/js/loader.js"></script>
+
+     <!-- E-Library AI Assistant scripts -->
+    <script src="assets/js/chatbot-language.js"></script>
+    <script src="assets/js/chatbot-knowledge.js"></script>
+    <script src="assets/js/chatbot.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Library | Zanzibar University E-Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/about.css">
+
+    <!-- E-Library AI Assistant styles -->
+    <link rel="stylesheet" href="assets/css/chatbot.css">
+    
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header scrolled">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <div class="brand-text">
+                    <span class="brand-title" data-i18n="brand.university">Zanzibar University</span>
+                    <span class="brand-sub" data-i18n="brand.library">E-Library</span>
+                </div>
+            </a>
+            <div class="header-actions">
+                <button class="lang-btn" id="langToggle" title="Switch language">
+                    <i class="bi bi-globe"></i> <span>EN</span>
+                </button>
+                <a href="auth/signin.html" class="btn btn-outline" data-i18n="nav.signIn">Sign In</a>
+                <a href="auth/signup.html" class="btn btn-primary" data-i18n="nav.signUp">Sign Up</a>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIDEBAR MENU -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <span class="brand-title" data-i18n="brand.short">ZU E-Library</span>
+            </a>
+            <button class="close-btn" id="closeMenu" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="bi bi-house"></i> <span data-i18n="nav.home">Home</span></a>
+            <a href="about.html" class="active"><i class="bi bi-info-circle"></i> <span data-i18n="nav.about">About Library</span></a>
+            <a href="explore.html"><i class="bi bi-journal-bookmark"></i> <span data-i18n="nav.explore">Explore Books</span></a>
+            <a href="categories.html"><i class="bi bi-grid"></i> <span data-i18n="nav.categories">Categories</span></a>
+            <a href="services.html"><i class="bi bi-calendar-event"></i> <span data-i18n="nav.services">Library Services</span></a>
+            <a href="ai.html"><i class="bi bi-robot"></i> <span data-i18n="nav.ai">Study with AI</span> <span class="badge-new" data-i18n="nav.new">New</span></a>
+            <a href="contact.html"><i class="bi bi-envelope"></i> <span data-i18n="nav.contact">Contact Us</span></a>
+            <div class="nav-divider"></div>
+            <a href="auth/signin.html"><i class="bi bi-box-arrow-in-right"></i> <span data-i18n="nav.signIn">Sign In</span></a>
+            <a href="auth/signup.html"><i class="bi bi-person-plus"></i> <span data-i18n="nav.createAccount">Create Account</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <i class="bi bi-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO -->
+        <section class="about-hero">
+            <div class="hero-parallax-bg"></div>
+            <div class="container hero-inner">
+                <div class="hero-text-box reveal">
+                    <span class="hero-subtitle" data-i18n="about.subtitle">About the Library</span>
+                    <h1 class="hero-title">
+                        <span data-i18n="about.title">Zanzibar University</span><br>
+                        <span data-i18n="about.titleSpan">E-Library</span>
+                    </h1>
+                    <p class="hero-description" data-i18n="about.desc">Serving the first university in Zanzibar since 1998 — preserving knowledge, supporting research, and empowering a new generation of scholars at Tunguu and beyond.</p>
+                    <div class="hero-badges">
+                        <span class="hero-badge-pill"><i class="bi bi-check-circle-fill"></i> <span data-i18n="about.badgeEstablished">Established 1998</span></span>
+                        <span class="hero-badge-pill"><i class="bi bi-geo-alt-fill"></i> <span data-i18n="about.badgeLocation">Tunguu, Zanzibar</span></span>
+                        <span class="hero-badge-pill"><i class="bi bi-book-fill"></i> <span data-i18n="about.badgeEbooks">1,500+ eBooks</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK FACTS -->
+        <section class="facts-strip">
+            <div class="container facts-grid">
+                <div class="fact-item reveal">
+                    <i class="bi bi-building"></i>
+                    <div>
+                        <strong data-i18n="about.factFounded">Founded 1998</strong>
+                        <span data-i18n="about.factFoundedSub">First University in Zanzibar</span>
+                    </div>
+                </div>
+                <div class="fact-item reveal">
+                    <i class="bi bi-geo-alt"></i>
+                    <div>
+                        <strong data-i18n="about.factLocation">Tunguu, Zanzibar</strong>
+                        <span data-i18n="about.factLocationSub">69-hectare campus, 19 km from Zanzibar Town</span>
+                    </div>
+                </div>
+                <div class="fact-item reveal">
+                    <i class="bi bi-mortarboard"></i>
+                    <div>
+                        <strong data-i18n="about.factStudents">5,038 Students</strong>
+                        <span data-i18n="about.factStudentsSub">42+ Programmes · 9 Faculties</span>
+                    </div>
+                </div>
+                <div class="fact-item reveal">
+                    <i class="bi bi-book"></i>
+                    <div>
+                        <strong data-i18n="about.factVolumes">10,000+ Volumes</strong>
+                        <span data-i18n="about.factVolumesSub">Printed &amp; Digital Collections</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMATED STATS -->
+        <section class="stats-section">
+            <div class="container stats-grid">
+                <div class="stat-box reveal">
+                    <h2 class="counter" data-target="1500">0</h2><span>+</span>
+                    <p data-i18n="about.statEbooks">eBooks Available</p>
+                </div>
+                <div class="stat-box reveal">
+                    <h2 class="counter" data-target="10000">0</h2><span>+</span>
+                    <p data-i18n="about.statVolumes">Printed Volumes</p>
+                </div>
+                <div class="stat-box reveal">
+                    <h2 class="counter" data-target="200">0</h2>
+                    <p data-i18n="about.statSeats">Seating Capacity</p>
+                </div>
+                <div class="stat-box reveal">
+                    <h2 class="counter" data-target="24">0</h2><span>/7</span>
+                    <p data-i18n="about.statAccess">Online Access</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIVERSITY STORY -->
+        <section class="story-section">
+            <div class="container story-grid">
+                <div class="story-text reveal">
+                    <span class="section-tag" data-i18n="about.storyTag">Our Story</span>
+                    <h2 class="story-title" data-i18n="about.storyTitle">A Library Born With the First University of Zanzibar</h2>
+                    <p data-i18n="about.storyP1">Zanzibar University was established in 1998 as the first university in the Isles, founded by the Darul Iman Charitable Association to expand access to quality higher education and serve society through knowledge. The University sits in the peaceful Tunguu area, overlooking the Indian Ocean, on a 69-hectare campus 19 km from Zanzibar Town.</p>
+                    <p data-i18n="about.storyP2">The Zanzibar University Library started alongside the institution in 1998, with the aim of assisting the University in achieving its mission in teaching, research, and consultancy services. From its earliest days, the library has served as the intellectual heart of the campus — supporting students, faculty, and researchers with printed volumes, journals, past examination papers, law reports, and local newspapers.</p>
+                    <p data-i18n="about.storyP3">Over the decades, the library has grown into a modern hybrid facility. Today, the ZU E-Library provides free access to a growing collection of 1,500+ relevant eBooks covering the entire courses offered by the University, alongside an Online Public Access Catalog (OPAC) that integrates records of both traditional and electronic resources.</p>
+                    <p data-i18n="about.storyP4">ZU is the only university in Zanzibar that provides modern library services of this kind — a distinction that reflects the institution's commitment to blending academic excellence, ethical character, and practical service to the community.</p>
+                </div>
+                <div class="story-visual reveal">
+                    <div class="story-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=80" alt="Zanzibar University Library">
+                    </div>
+                    <div class="story-quote">
+                        <i class="bi bi-quote"></i>
+                        <p data-i18n="about.storyQuote">"Chemchemi ya Maarifa" — Spring of Knowledge and Virtue. The library exists to serve that promise.</p>
+                        <span data-i18n="about.storyQuoteAuthor">— Zanzibar University Motto</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISION & MISSION -->
+        <section class="vision-mission-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 data-i18n="about.visionTitle">Vision &amp; Mission</h2>
+                    <p data-i18n="about.visionSubtitle">The guiding principles of Zanzibar University and its Library.</p>
+                </div>
+                <div class="split-grid">
+                    <div class="glow-card reveal tilt-card">
+                        <div class="card-icon"><i class="bi bi-eye"></i></div>
+                        <h3 data-i18n="about.universityVision">University Vision</h3>
+                        <p data-i18n="about.universityVisionText">To become a centre of excellence for modern knowledge and the protection of moral and cultural values.</p>
+                    </div>
+                    <div class="glow-card reveal tilt-card">
+                        <div class="card-icon"><i class="bi bi-bullseye"></i></div>
+                        <h3 data-i18n="about.universityMission">University Mission</h3>
+                        <p data-i18n="about.universityMissionText">To contribute to national and international efforts in developing human resources, advancing knowledge and serving society through quality education, research and consultancy.</p>
+                    </div>
+                </div>
+
+                <div class="split-grid" style="margin-top: 30px;">
+                    <div class="glow-card reveal tilt-card">
+                        <div class="card-icon"><i class="bi bi-book-half"></i></div>
+                        <h3 data-i18n="about.libraryVision">Library Vision</h3>
+                        <p data-i18n="about.libraryVisionText">To be the centre of information and research and to provide excellence, modern and high-quality library services to students and staff.</p>
+                    </div>
+                    <div class="glow-card reveal tilt-card">
+                        <div class="card-icon"><i class="bi bi-people"></i></div>
+                        <h3 data-i18n="about.libraryRole">Library Role</h3>
+                        <p data-i18n="about.libraryRoleText">To provide free access to the information resources required by members of the University for research, learning and teaching.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section class="timeline-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 data-i18n="about.journeyTitle">Our Journey</h2>
+                    <p data-i18n="about.journeySubtitle">Milestones in the growth of Zanzibar University and its Library.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="date">1994</span>
+                            <h4 data-i18n="about.timeline1994Title">The Vision Begins</h4>
+                            <p data-i18n="about.timeline1994Text">Former Zanzibar President Aboud Jumbe Mwinyi persuades the Darul Iman Charitable Association to build a technical college in Zanzibar. Construction begins.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="date">1998</span>
+                            <h4 data-i18n="about.timeline1998Title">Zanzibar University Opens</h4>
+                            <p data-i18n="about.timeline1998Text">On the request of President Salmin Amour Juma, the technical college becomes Zanzibar University — the first university in Zanzibar. The Library is established alongside it with the Faculty of Business Administration.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="date">1999</span>
+                            <h4 data-i18n="about.timeline1999Title">Law &amp; Shariah Faculty</h4>
+                            <p data-i18n="about.timeline1999Text">A second faculty expands professional and legal education. The University receives Provisional Registration No. 007 on 22 December.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="date">2000</span>
+                            <h4 data-i18n="about.timeline2000Title">Full Registration</h4>
+                            <p data-i18n="about.timeline2000Text">Zanzibar University receives Full Registration No. 003 on 4 May from the Tanzania Commission for Universities.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="date">2002</span>
+                            <h4 data-i18n="about.timeline2002Title">Arts &amp; Social Sciences</h4>
+                            <p data-i18n="about.timeline2002Text">The Faculty of Arts and Social Sciences is established. The first class graduates under Vice-Chancellor Prof. Shamseldin Z. Abdin.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="date">2008</span>
+                            <h4 data-i18n="about.timeline2008Title">Postgraduate Studies</h4>
+                            <p data-i18n="about.timeline2008Text">Advanced learning, continuing education and research gain a dedicated home at the University.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="date">2010</span>
+                            <h4 data-i18n="about.timeline2010Title">University Charter Granted</h4>
+                            <p data-i18n="about.timeline2010Text">The Zanzibar University Charter is issued on 24 March by H.E. Dr. Jakaya Mrisho Kikwete, President of the United Republic of Tanzania.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="date">2012–2016</span>
+                            <h4 data-i18n="about.timeline2012Title">New Disciplines</h4>
+                            <p data-i18n="about.timeline2012Text">Engineering, health sciences, science, and Islamic banking and finance are established — expanding the University into a multidisciplinary institution.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="date">2024</span>
+                            <h4 data-i18n="about.timeline2024Title">ZU E-Library Platform</h4>
+                            <p data-i18n="about.timeline2024Text">The digital library evolves into a full online platform with 1,500+ eBooks, OPAC integration, and 24/7 access for students and staff.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIBRARY SERVICES -->
+        <section class="services-preview">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 data-i18n="about.servicesTitle">Library Services</h2>
+                    <p data-i18n="about.servicesSubtitle">What the Zanzibar University Library provides to its community.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-mini reveal">
+                        <i class="bi bi-book"></i>
+                        <h4 data-i18n="about.svcLending">Lending Services</h4>
+                        <p data-i18n="about.svcLendingText">Registered students and staff can borrow up to two books at a time for one week.</p>
+                    </div>
+                    <div class="service-mini reveal">
+                        <i class="bi bi-journal-text"></i>
+                        <h4 data-i18n="about.svcReference">Reference &amp; Special Collection</h4>
+                        <p data-i18n="about.svcReferenceText">Reference materials and special collections are available on the ground floor for in-library use.</p>
+                    </div>
+                    <div class="service-mini reveal">
+                        <i class="bi bi-laptop"></i>
+                        <h4 data-i18n="about.svcDigital">Digital Library Services</h4>
+                        <p data-i18n="about.svcDigitalText">Free access to 1,500+ eBooks covering all University courses, plus OPAC for traditional and electronic resources.</p>
+                    </div>
+                    <div class="service-mini reveal">
+                        <i class="bi bi-wifi"></i>
+                        <h4 data-i18n="about.svcInternet">Internet &amp; E-Resources</h4>
+                        <p data-i18n="about.svcInternetText">Workstations with internet access, wireless connection, and full-text e-journals for students and staff.</p>
+                    </div>
+                    <div class="service-mini reveal">
+                        <i class="bi bi-mortarboard"></i>
+                        <h4 data-i18n="about.svcTraining">User Training</h4>
+                        <p data-i18n="about.svcTrainingText">Information literacy training throughout each semester and formal orientation for first-year students.</p>
+                    </div>
+                    <div class="service-mini reveal">
+                        <i class="bi bi-archive"></i>
+                        <h4 data-i18n="about.svcRepository">Research Repository</h4>
+                        <p data-i18n="about.svcRepositoryText">A repository of unpublished research papers, dissertations, and intellectual output of ZU staff and students.</p>
+                    </div>
+                    <div class="service-mini reveal">
+                        <i class="bi bi-heart"></i>
+                        <h4 data-i18n="about.svcChildren">Save the Children Resource Centre</h4>
+                        <p data-i18n="about.svcChildrenText">A separate collection providing access to child protection and child rights governance publications.</p>
+                    </div>
+                    <div class="service-mini reveal">
+                        <i class="bi bi-clock"></i>
+                        <h4 data-i18n="about.svcHours">Library Hours</h4>
+                        <p data-i18n="about.svcHoursText">Mon–Fri: 8:30–22:00 · Sat–Sun: 8:30–12:30 · Closed on public holidays.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE VALUES -->
+        <section class="values-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 data-i18n="about.valuesTitle">Our Core Values</h2>
+                    <p data-i18n="about.valuesSubtitle">The principles that guide Zanzibar University and its Library.</p>
+                </div>
+
+                <div class="values-grid">
+                    <div class="value-card reveal">
+                        <i class="bi bi-book-half"></i>
+                        <h4 data-i18n="about.valueAcademic">Academic Excellence</h4>
+                        <p data-i18n="about.valueAcademicText">We support rigorous scholarship through quality education, research, and consultancy services.</p>
+                    </div>
+                    <div class="value-card reveal">
+                        <i class="bi bi-shield-check"></i>
+                        <h4 data-i18n="about.valueMoral">Moral &amp; Cultural Values</h4>
+                        <p data-i18n="about.valueMoralText">We protect and promote the moral and cultural values that are central to Zanzibar University's vision.</p>
+                    </div>
+                    <div class="value-card reveal">
+                        <i class="bi bi-globe-americas"></i>
+                        <h4 data-i18n="about.valueService">Service to Society</h4>
+                        <p data-i18n="about.valueServiceText">We contribute to national and international efforts in developing human resources and serving society.</p>
+                    </div>
+                    <div class="value-card reveal">
+                        <i class="bi bi-universal-access"></i>
+                        <h4 data-i18n="about.valueAccess">Free Access to Information</h4>
+                        <p data-i18n="about.valueAccessText">We provide free access to the information resources required by University members for research, learning, and teaching.</p>
+                    </div>
+                    <div class="value-card reveal">
+                        <i class="bi bi-lightbulb"></i>
+                        <h4 data-i18n="about.valueInnovation">Innovation</h4>
+                        <p data-i18n="about.valueInnovationText">We embrace modern library services — digital collections, OPAC, e-journals, and AI-assisted learning.</p>
+                    </div>
+                    <div class="value-card reveal">
+                        <i class="bi bi-people"></i>
+                        <h4 data-i18n="about.valueCommunity">Community &amp; Partnership</h4>
+                        <p data-i18n="about.valueCommunityText">We collaborate locally and internationally with institutions including IIUM, IUA, IUIU, UDOM, El-Neelain, SKYCHUO, and OUT.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section reveal">
+            <div class="container cta-box">
+                <h2 data-i18n="about.ctaTitle">Begin Your Academic Journey</h2>
+                <p data-i18n="about.ctaDesc">Join the Zanzibar University E-Library and unlock a world of scholarly resources, digital archives, and intelligent learning tools — serving the first university in Zanzibar since 1998.</p>
+                <div class="cta-buttons">
+                    <a href="auth/signup.html" class="btn btn-primary btn-lg" data-i18n="about.ctaCreate">Create Free Account</a>
+                    <a href="explore.html" class="btn btn-outline btn-lg" data-i18n="about.ctaBrowse">Browse Catalogue</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <i class="bi bi-book-half"></i>
+                    <span class="brand-title" data-i18n="brand.short">ZU E-Library</span>
+                </a>
+                <p data-i18n="footer.about">Zanzibar University Digital Library — Chemchemi ya Maarifa. Empowering students and researchers with open access to knowledge.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                <a href="index.html" data-i18n="nav.home">Home</a>
+                <a href="about.html" data-i18n="nav.about">About Library</a>
+                <a href="explore.html" data-i18n="nav.explore">Explore Books</a>
+                <a href="categories.html" data-i18n="nav.categories">Categories</a>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.support">Support</h4>
+                <a href="contact.html" data-i18n="nav.contact">Contact Us</a>
+                <a href="#" data-i18n="footer.helpCenter">Help Center</a>
+                <a href="#" data-i18n="footer.terms">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer.copyright">&copy; 2024 Zanzibar University E-Library. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/about.js"></script>
+    <script src="assets/js/loader.js"></script>
+
+      <!-- E-Library AI Assistant scripts -->
+    <script src="assets/js/chatbot-language.js"></script>
+    <script src="assets/js/chatbot-knowledge.js"></script>
+    <script src="assets/js/chatbot.js"></script>
+
+</body>
+</html>

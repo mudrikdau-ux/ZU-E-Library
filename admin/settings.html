@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | E-Library Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <button class="sidebar-toggler" id="sidebarToggler" title="Toggle Sidebar (Ctrl+Shift+S)">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <div class="admin-sidebar-header">
+                <i class="bi bi-shield-lock-fill"></i>
+                <div class="admin-brand-text">
+                    <h2>E-Library</h2>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+
+            <nav class="admin-nav">
+                <span class="admin-nav-label">Main</span>
+                <a href="index.html"><i class="bi bi-grid-1x2"></i> <span>Dashboard</span></a>
+
+                <span class="admin-nav-label">Library</span>
+                <a href="books.html"><i class="bi bi-book"></i> <span>Book Management</span></a>
+                <a href="users.html"><i class="bi bi-people"></i> <span>User Management</span></a>
+                <a href="borrowings.html"><i class="bi bi-arrow-left-right"></i> <span>Borrowings</span> <span class="badge">5</span></a>
+
+                <span class="admin-nav-label">Insights</span>
+                <a href="analytics.html"><i class="bi bi-bar-chart"></i> <span>Analytics & Reports</span></a>
+
+                <span class="admin-nav-label">System</span>
+                <a href="settings.html" class="active"><i class="bi bi-gear"></i> <span>Settings</span></a>
+
+                <a href="signout.html" style="color:#ef4444; margin-top:auto;">
+                    <i class="bi bi-box-arrow-right"></i> <span>Sign Out</span>
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <div class="admin-user">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Admin">
+                    <div class="admin-user-info">
+                        <h4>Admin Sarah</h4>
+                        <span>Super Admin</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="admin-overlay" id="adminOverlay"></div>
+
+        <!-- ================= MAIN ================= -->
+        <main class="admin-main" id="adminMain">
+
+            <header class="admin-header settings-header">
+                <button class="admin-hamburger" id="adminHamburger"><i class="bi bi-list"></i></button>
+
+                <div class="settings-title-block">
+                    <h1>Settings</h1>
+                    <p>Manage your admin profile, security, and system preferences.</p>
+                </div>
+
+                <div class="dash-header-actions">
+                    <button class="dash-icon-btn" id="themeToggleBtn" title="Toggle theme">
+                        <i class="bi bi-moon-stars" id="themeToggleIcon"></i>
+                    </button>
+
+                    <button class="dash-lang-btn" id="langToggleBtn" title="Switch language">
+                        <span id="langLabel">EN</span>
+                    </button>
+
+                    <button class="admin-icon-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="notif-badge">3</span>
+                    </button>
+
+                    <a href="settings.html" class="dash-profile-chip" title="Account settings">
+                        <img id="dashProfileAvatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Admin">
+                        <div class="dash-profile-meta">
+                            <h4 id="dashProfileName">Admin Sarah</h4>
+                            <span>Super Admin</span>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="admin-content">
+
+                <!-- BREADCRUMB -->
+                <div class="settings-toprow fade-up">
+                    <nav class="settings-breadcrumb">
+                        <a href="index.html"><i class="bi bi-house-door"></i> Dashboard</a>
+                        <i class="bi bi-chevron-right"></i>
+                        <span>Settings</span>
+                    </nav>
+                </div>
+
+                <div class="settings-layout">
+
+                    <!-- LEFT: settings navigation -->
+                    <div class="settings-nav fade-up">
+                        <button class="s-nav-btn active" data-panel="profile">
+                            <i class="bi bi-person"></i>
+                            <span>Admin Profile</span>
+                        </button>
+                        <button class="s-nav-btn" data-panel="security">
+                            <i class="bi bi-shield-lock"></i>
+                            <span>Security</span>
+                        </button>
+                        <button class="s-nav-btn" data-panel="appearance">
+                            <i class="bi bi-palette"></i>
+                            <span>Appearance</span>
+                        </button>
+                        <button class="s-nav-btn" data-panel="preferences">
+                            <i class="bi bi-sliders"></i>
+                            <span>Preferences</span>
+                        </button>
+                    </div>
+
+                    <!-- RIGHT: panels -->
+                    <div class="settings-content fade-up delay-1">
+
+                        <!-- PANEL 1: PROFILE -->
+                        <div class="settings-panel active" id="panel-profile">
+                            <div class="panel-header">
+                                <h2>Admin Profile</h2>
+                                <p>Manage your administrator details. Changes reflect across the whole admin panel.</p>
+                            </div>
+
+                            <div class="avatar-section">
+                                <div class="avatar-wrapper">
+                                    <img id="adminAvatarPreview" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Admin Avatar" class="avatar-preview">
+                                    <button class="avatar-edit-btn" id="adminAvatarEditBtn" title="Change avatar">
+                                        <i class="bi bi-camera-fill"></i>
+                                    </button>
+                                </div>
+                                <div class="avatar-actions">
+                                    <button class="btn-outline-green" id="adminUploadAvatarBtn">
+                                        <i class="bi bi-upload"></i> Upload Photo
+                                    </button>
+                                    <input type="file" id="adminAvatarFileInput" accept="image/*" style="display:none;">
+                                    <p class="avatar-hint">JPG, PNG or GIF. Max 2MB.</p>
+                                </div>
+                            </div>
+
+                            <form class="settings-form" id="adminProfileForm" novalidate>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" id="adminName" value="Sarah Jenkins" required>
+                                        <small class="form-error" data-for="adminName"></small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email Address</label>
+                                        <input type="email" id="adminEmail" value="admin@e-library.com" required>
+                                        <small class="form-error" data-for="adminEmail"></small>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Role</label>
+                                    <input type="text" value="Super Administrator" disabled style="opacity:0.6; cursor:not-allowed;">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary-green" id="saveProfileBtn">
+                                        <i class="bi bi-check-lg"></i> <span>Save Profile</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- PANEL 2: SECURITY -->
+                        <div class="settings-panel" id="panel-security">
+                            <div class="panel-header">
+                                <h2>Security</h2>
+                                <p>Update your admin password. Use at least 8 characters.</p>
+                            </div>
+
+                            <form class="settings-form" id="adminPasswordForm" novalidate>
+                                <div class="form-group">
+                                    <label>Current Password</label>
+                                    <input type="password" id="currentAdminPw" placeholder="Enter current password" required>
+                                    <small class="form-error" data-for="currentAdminPw"></small>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>New Password</label>
+                                        <input type="password" id="newAdminPw" placeholder="Enter new password" required>
+                                        <small class="form-error" data-for="newAdminPw"></small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Confirm New Password</label>
+                                        <input type="password" id="confirmAdminPw" placeholder="Repeat new password" required>
+                                        <small class="form-error" data-for="confirmAdminPw"></small>
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary-green" id="updatePasswordBtn">
+                                        <i class="bi bi-shield-check"></i> <span>Update Password</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- PANEL 3: APPEARANCE -->
+                        <div class="settings-panel" id="panel-appearance">
+                            <div class="panel-header">
+                                <h2>Appearance</h2>
+                                <p>Choose how the admin panel looks. Your choice is saved.</p>
+                            </div>
+
+                            <div class="theme-options">
+                                <div class="theme-option active" data-theme="dark">
+                                    <div class="theme-preview preview-dark"></div>
+                                    <span>Dark Mode</span>
+                                    <i class="bi bi-check-circle-fill check-icon"></i>
+                                </div>
+                                <div class="theme-option" data-theme="light">
+                                    <div class="theme-preview preview-light"></div>
+                                    <span>Light Mode</span>
+                                    <i class="bi bi-check-circle-fill check-icon" style="display:none;"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PANEL 4: PREFERENCES -->
+                        <div class="settings-panel" id="panel-preferences">
+                            <div class="panel-header">
+                                <h2>System Preferences</h2>
+                                <p>Control library-wide settings.</p>
+                            </div>
+
+                            <div class="toggle-list">
+                                <div class="toggle-item">
+                                    <div>
+                                        <h4>Maintenance Mode</h4>
+                                        <p>When enabled, users cannot access the library.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" data-pref="maintenance">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <div>
+                                        <h4>Allow New User Registration</h4>
+                                        <p>Let new readers create accounts.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" data-pref="registration" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <div>
+                                        <h4>Send Email Notifications</h4>
+                                        <p>System emails for borrowings and due dates.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" data-pref="emails" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <div>
+                                        <h4>Auto-Approve Borrowings</h4>
+                                        <p>Skip manual admin approval for borrowing requests.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" data-pref="autoApprove">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- NOTIFICATION PANEL -->
+    <div class="notif-overlay" id="notifOverlay"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-panel-header">
+            <h3>Notifications</h3>
+            <button id="closeNotif"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="notif-list">
+            <div class="notif-item unread">
+                <div class="notif-item-icon"><i class="bi bi-book"></i></div>
+                <div class="notif-item-content">
+                    <h4>New Borrowing Request</h4>
+                    <p>John Doe requested to borrow "Atomic Habits"</p>
+                    <div class="notif-item-time">2 minutes ago</div>
+                </div>
+            </div>
+            <div class="notif-item unread">
+                <div class="notif-item-icon" style="background:rgba(245,158,11,0.15); color:var(--admin-warning);">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <div class="notif-item-content">
+                    <h4>Return Due Soon</h4>
+                    <p>Mary Johnson's book "Clean Code" is due in 2 days</p>
+                    <div class="notif-item-time">1 hour ago</div>
+                </div>
+            </div>
+            <div class="notif-item unread">
+                <div class="notif-item-icon" style="background:rgba(59,130,246,0.15); color:var(--admin-info);">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <div class="notif-item-content">
+                    <h4>New User Registered</h4>
+                    <p>David Ochieng created a new account</p>
+                    <div class="notif-item-time">3 hours ago</div>
+                </div>
+            </div>
+            <div class="notif-item">
+                <div class="notif-item-icon" style="background:rgba(239,68,68,0.15); color:var(--admin-danger);">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <div class="notif-item-content">
+                    <h4>Overdue Book Alert</h4>
+                    <p>"The Psychology of Money" was due yesterday</p>
+                    <div class="notif-item-time">Yesterday</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

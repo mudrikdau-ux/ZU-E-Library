@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Zanzibar University E-Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
+
+    <!-- E-Library AI Assistant styles -->
+    <link rel="stylesheet" href="assets/css/chatbot.css">
+
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header scrolled">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <div class="brand-text">
+                    <span class="brand-title" data-i18n="brand.university">Zanzibar University</span>
+                    <span class="brand-sub" data-i18n="brand.library">E-Library</span>
+                </div>
+            </a>
+            <div class="header-actions">
+                <button class="lang-btn" id="langToggle" title="Switch language">
+                    <i class="bi bi-globe"></i> <span>EN</span>
+                </button>
+                <a href="auth/signin.html" class="btn btn-outline" data-i18n="nav.signIn">Sign In</a>
+                <a href="auth/signup.html" class="btn btn-primary" data-i18n="nav.signUp">Sign Up</a>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIDEBAR MENU -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <span class="brand-title" data-i18n="brand.short">ZU E-Library</span>
+            </a>
+            <button class="close-btn" id="closeMenu" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="bi bi-house"></i> <span data-i18n="nav.home">Home</span></a>
+            <a href="about.html"><i class="bi bi-info-circle"></i> <span data-i18n="nav.about">About Library</span></a>
+            <a href="explore.html"><i class="bi bi-journal-bookmark"></i> <span data-i18n="nav.explore">Explore Books</span></a>
+            <a href="categories.html"><i class="bi bi-grid"></i> <span data-i18n="nav.categories">Categories</span></a>
+            <a href="services.html"><i class="bi bi-calendar-event"></i> <span data-i18n="nav.services">Library Services</span></a>
+            <a href="ai.html"><i class="bi bi-robot"></i> <span data-i18n="nav.ai">Study with AI</span> <span class="badge-new" data-i18n="nav.new">New</span></a>
+            <a href="contact.html" class="active"><i class="bi bi-envelope"></i> <span data-i18n="nav.contact">Contact Us</span></a>
+            <div class="nav-divider"></div>
+            <a href="auth/signin.html"><i class="bi bi-box-arrow-in-right"></i> <span data-i18n="nav.signIn">Sign In</span></a>
+            <a href="auth/signup.html"><i class="bi bi-person-plus"></i> <span data-i18n="nav.createAccount">Create Account</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <i class="bi bi-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO -->
+        <section class="contact-hero">
+            <div class="container text-center reveal">
+                <span class="hero-subtitle" data-i18n="contact.subtitle">Support &amp; Inquiries</span>
+                <h1 class="hero-title">
+                    <span data-i18n="contact.title">We'd Love to</span><br>
+                    <span data-i18n="contact.titleSpan">Hear From You</span>
+                </h1>
+                <p class="hero-description" data-i18n="contact.desc">Whether you have a question about the ZU E-Library catalogue, need research support, or want to visit our campus — our team is here to help.</p>
+            </div>
+        </section>
+
+        <!-- CONTACT INFO CARDS -->
+        <section class="contact-info-section">
+            <div class="container info-grid">
+
+                <!-- Email -->
+                <div class="info-card reveal">
+                    <div class="icon-box">
+                        <i class="bi bi-envelope-paper"></i>
+                    </div>
+                    <h3 data-i18n="contact.emailUs">Email Us</h3>
+                    <p data-i18n="contact.emailDesc">Our library team is here to help with research, access, and account questions.</p>
+                    <a href="mailto:library@zanvarsity.ac.tz" class="contact-link">
+                        library@zanvarsity.ac.tz
+                    </a>
+                    <a href="mailto:info@zanvarsity.ac.tz" class="contact-link contact-link-secondary">
+                        info@zanvarsity.ac.tz
+                    </a>
+                </div>
+
+                <!-- Phone -->
+                <div class="info-card reveal">
+                    <div class="icon-box">
+                        <i class="bi bi-telephone"></i>
+                    </div>
+                    <h3 data-i18n="contact.callUs">Call Us</h3>
+                    <p data-i18n="contact.callDesc">Admissions &amp; general inquiries · Mon–Fri, 8:00am–3:30pm.</p>
+                    <a href="tel:+255772601303" class="contact-link">
+                        +255 772 601 303
+                    </a>
+                    <span class="contact-link contact-link-secondary" style="cursor:default;" data-i18n="contact.admissionsOffice">
+                        Admissions Office
+                    </span>
+                </div>
+
+                <!-- Visit -->
+                <div class="info-card reveal">
+                    <div class="icon-box">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <h3 data-i18n="contact.visitUs">Visit Us</h3>
+                    <p data-i18n="contact.visitDesc">Come say hello at our campus in Tunguu or Mpendae.</p>
+                    <a href="https://www.google.com/maps/search/Zanzibar+University+Tunguu+Zanzibar" target="_blank" rel="noopener" class="contact-link" data-i18n="contact.tunguuCampus">
+                        Tunguu Campus, Zanzibar
+                    </a>
+                    <a href="https://www.google.com/maps/search/Zanzibar+University+Mpendae+Zanzibar" target="_blank" rel="noopener" class="contact-link contact-link-secondary" data-i18n="contact.mpendaeCampus">
+                        Mpendae Campus, Zanzibar
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MAIN FORM & MAP SECTION -->
+        <section class="form-section">
+            <div class="container form-grid">
+
+                <!-- LEFT: Form -->
+                <div class="form-wrapper reveal">
+                    <div class="section-header">
+                        <h2 data-i18n="contact.sendTitle">Send Us a Message</h2>
+                        <p data-i18n="contact.sendDesc">Fill out the form below and we will get back to you within 24 hours.</p>
+                    </div>
+
+                    <form id="contactForm" novalidate>
+
+                        <div class="floating-group">
+                            <input type="text" id="name" placeholder=" " required>
+                            <label for="name" data-i18n="contact.fullName">Full Name</label>
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div class="floating-group">
+                            <input type="email" id="email" placeholder=" " required>
+                            <label for="email" data-i18n="contact.emailAddress">Email Address</label>
+                            <i class="bi bi-envelope"></i>
+                        </div>
+
+                        <div class="floating-group">
+                            <input type="text" id="subject" placeholder=" " required>
+                            <label for="subject" data-i18n="contact.subject">Subject</label>
+                            <i class="bi bi-tag"></i>
+                        </div>
+
+                        <div class="floating-group">
+                            <textarea id="message" rows="5" placeholder=" " required></textarea>
+                            <label for="message" data-i18n="contact.message">Your Message</label>
+                            <i class="bi bi-chat-left-text"></i>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                            <span data-i18n="contact.sendBtn">Send Message</span> <i class="bi bi-send"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- RIGHT: Map + Social -->
+                <div class="map-wrapper reveal">
+                    <div class="map-placeholder">
+                        <div class="map-glow"></div>
+                        <div class="map-rings">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <i class="bi bi-geo-alt-fill map-pin"></i>
+                        <div class="map-label">
+                            <h4 data-i18n="contact.mapTitle">Zanzibar University Library</h4>
+                            <p data-i18n="contact.mapSubtitle">Tunguu Campus · 19 km from Zanzibar Town</p>
+                            <span class="map-coords" data-i18n="contact.mapCoords">P.O. Box 2440, Tunguu, Zanzibar</span>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <h4 data-i18n="contact.followJourney">Follow Our Journey</h4>
+                        <div class="social-icons">
+                            <a href="https://www.facebook.com/ZanzibarUniversity" target="_blank" rel="noopener" aria-label="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="https://twitter.com/zuyd" target="_blank" rel="noopener" aria-label="X (Twitter)">
+                                <i class="bi bi-twitter-x"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/school/zanzibar-university/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                            <a href="https://www.instagram.com/zanzibaruniversity/" target="_blank" rel="noopener" aria-label="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <i class="bi bi-book-half"></i>
+                    <span class="brand-title" data-i18n="brand.short">ZU E-Library</span>
+                </a>
+                <p data-i18n="footer.about">Zanzibar University Digital Library — Chemchemi ya Maarifa. Empowering students and researchers with open access to knowledge.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                <a href="index.html" data-i18n="nav.home">Home</a>
+                <a href="about.html" data-i18n="nav.about">About Library</a>
+                <a href="explore.html" data-i18n="nav.explore">Explore Books</a>
+                <a href="categories.html" data-i18n="nav.categories">Categories</a>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.support">Support</h4>
+                <a href="contact.html" data-i18n="nav.contact">Contact Us</a>
+                <a href="#" data-i18n="footer.helpCenter">Help Center</a>
+                <a href="#" data-i18n="footer.terms">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer.copyright">&copy; 2024 Zanzibar University E-Library. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SUCCESS OVERLAY -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="paper-plane-anim">
+                <i class="bi bi-send-fill"></i>
+            </div>
+            <h2 data-i18n="contact.successTitle">Message Sent!</h2>
+            <p data-i18n="contact.successDesc">Thank you for reaching out to Zanzibar University E-Library. Our team will review your message and get back to you shortly.</p>
+            <button class="btn btn-primary" id="closeSuccess" data-i18n="contact.backToPage">Back to Page</button>
+        </div>
+    </div>
+
+    <!-- Script order: main → i18n → contact → loader -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/contact.js"></script>
+    <script src="assets/js/loader.js"></script>
+
+     <!-- E-Library AI Assistant scripts -->
+    <script src="assets/js/chatbot-language.js"></script>
+    <script src="assets/js/chatbot-knowledge.js"></script>
+    <script src="assets/js/chatbot.js"></script>
+    
+</body>
+</html>

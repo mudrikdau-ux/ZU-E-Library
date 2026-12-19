@@ -1,0 +1,477 @@
+/* =======================================================
+   1. HERO & FILTER BAR
+   ======================================================= */
+.explore-hero {
+    padding: 160px 0 60px;
+    background: var(--bg-body);
+    position: relative;
+    overflow: hidden;
+}
+
+.explore-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(76,175,80,0.08) 0%, transparent 70%);
+    z-index: 0;
+}
+
+.explore-hero .container { position: relative; z-index: 1; }
+
+.hero-subtitle {
+    display: inline-block;
+    color: var(--primary-green);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+.hero-lead {
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto 36px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Filter Bar */
+.filter-bar {
+    display: flex;
+    gap: 16px;
+    background: var(--bg-surface);
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.search-input {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    background: var(--bg-body);
+    border-radius: 10px;
+    padding: 0 16px;
+}
+
+.search-input i { color: var(--text-muted); }
+.search-input input {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    outline: none;
+    font-size: 15px;
+}
+
+.filter-bar select {
+    flex: 1;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: var(--bg-body);
+    color: var(--text-main);
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* =======================================================
+   2. RESULTS BAR
+   ======================================================= */
+.results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+}
+.results-bar strong { color: var(--text-main); font-weight: 600; }
+
+.btn-clear-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+.btn-clear-filters:hover {
+    color: var(--primary-green);
+    border-color: var(--primary-green);
+    background: rgba(76,175,80,0.08);
+}
+
+/* =======================================================
+   3. BOOK CARDS
+   ======================================================= */
+.books-section { padding: 20px 0 100px; background: var(--bg-body); }
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.book-card {
+    background: var(--bg-surface);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid var(--glass-border);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+.book-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.book-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2/3;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: #222;
+}
+
+.book-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.book-card:hover .book-cover img { transform: scale(1.05); }
+
+/* Lock pill on cover */
+.lock-pill {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 99px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    z-index: 3;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.lock-pill i { color: var(--primary-green); }
+
+.cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 15, 8, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(2px);
+    z-index: 2;
+}
+.book-card:hover .cover-overlay { opacity: 1; }
+
+.btn-read {
+    background: var(--primary-green);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    font-family: inherit;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.book-card:hover .btn-read { transform: translateY(0); }
+.btn-read:hover { background: var(--primary-green-hover); }
+
+.book-info { padding: 0 4px; }
+.book-category {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--primary-green);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.book-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin: 6px 0 4px;
+    line-height: 1.3;
+}
+.book-author { color: var(--text-muted); font-size: 14px; margin-bottom: 12px; }
+.book-meta {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 12px;
+    font-size: 13px;
+}
+.rating { color: #fbc02d; font-weight: 600; display: flex; gap: 4px; align-items: center; }
+.format { color: var(--text-muted); display: flex; gap: 4px; align-items: center; }
+
+/* =======================================================
+   4. EMPTY STATE
+   ======================================================= */
+.empty-state {
+    display: none;
+    text-align: center;
+    padding: 70px 20px;
+    color: var(--text-muted);
+}
+.empty-state.active { display: block; }
+.empty-state i { font-size: 64px; opacity: 0.3; display: block; margin-bottom: 16px; }
+.empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+.empty-state p { font-size: 14px; margin-bottom: 20px; }
+
+/* =======================================================
+   5. SIGN-IN REQUIRED MODAL
+   ======================================================= */
+.lock-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.lock-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lock-modal {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    padding: 36px 32px 26px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lock-modal-overlay.active .lock-modal {
+    transform: translateY(0) scale(1);
+}
+
+.lock-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--bg-body);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+.lock-modal-close:hover {
+    color: #ef4444;
+    border-color: #ef4444;
+}
+
+.lock-modal-icon {
+    width: 74px;
+    height: 74px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(76,175,80,0.12);
+    color: var(--primary-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    animation: lockPulse 2s ease-in-out infinite;
+}
+@keyframes lockPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(76,175,80,0.35); }
+    50% { box-shadow: 0 0 0 14px rgba(76,175,80,0); }
+}
+
+.lock-modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+.lock-modal-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Book chip inside modal */
+.lock-modal-book {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: var(--bg-body);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    text-align: left;
+}
+.lock-modal-book img {
+    width: 42px;
+    height: 58px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #222;
+}
+.lock-modal-book strong {
+    display: block;
+    font-size: 14px;
+    color: var(--text-main);
+    margin-bottom: 2px;
+    line-height: 1.3;
+}
+.lock-modal-book span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Benefits list */
+.lock-modal-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    padding: 16px;
+    margin-bottom: 22px;
+    background: var(--bg-body);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+}
+.lock-benefit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+.lock-benefit i {
+    color: var(--primary-green);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.lock-modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.lock-modal-actions .btn {
+    justify-content: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lock-modal-footnote {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    opacity: 0.85;
+}
+.lock-modal-footnote i { color: var(--primary-green); }
+
+/* =======================================================
+   6. REVEAL
+   ======================================================= */
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* =======================================================
+   7. RESPONSIVE
+   ======================================================= */
+@media (max-width: 900px) {
+    .hero-title { font-size: 36px; }
+    .filter-bar { flex-direction: column; padding: 16px; }
+    .search-input input { text-align: center; }
+    .books-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+
+    .lock-modal { padding: 28px 20px 20px; border-radius: 18px; }
+    .lock-modal h2 { font-size: 20px; }
+    .lock-modal-icon { width: 60px; height: 60px; font-size: 26px; }
+    .lock-modal-actions { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .hero-title { font-size: 28px; }
+    .hero-lead { font-size: 14px; }
+    .books-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .book-card { padding: 12px; }
+    .book-info h3 { font-size: 14px; }
+    .book-author { font-size: 12px; }
+    .book-meta { font-size: 11px; padding-top: 10px; }
+    .lock-pill { font-size: 9px; padding: 4px 8px; top: 6px; right: 6px; }
+    .lock-modal-benefits { padding: 12px; }
+    .lock-benefit { font-size: 12px; }
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Reports | E-Library Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="reading-reports.css">
+    
+    <style>
+        /* Base Body */
+        body.dashboard-body {
+            margin: 0; padding: 0;
+            background: var(--bg-body);
+            height: 100vh;
+            overflow: hidden;
+            display: block;
+        }
+
+        /* PC SIDEBAR */
+        @media (min-width: 901px) {
+            .sidebar { position: fixed !important; top: 0; left: 0; width: 260px; height: 100vh; z-index: 1000; display: flex; transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; }
+            .main-content { margin-left: 260px; width: calc(100% - 260px); height: 100vh; display: flex; flex-direction: column; transition: margin-left 0.3s cubic-bezier(0.25, 1, 0.5, 1), width 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; }
+            body.sidebar-collapsed .sidebar { width: 80px; }
+            body.sidebar-collapsed .main-content { margin-left: 80px; width: calc(100% - 80px); }
+            body.sidebar-collapsed .brand-text, body.sidebar-collapsed .nav-label, body.sidebar-collapsed .sidebar-nav a span:not(.badge-new), body.sidebar-collapsed .theme-toggle i { display: none !important; }
+            body.sidebar-collapsed .sidebar-header { justify-content: center; padding: 0; }
+            body.sidebar-collapsed .sidebar-nav a { justify-content: center; padding: 12px 0; }
+            body.sidebar-collapsed .sidebar-footer { padding: 20px 0; justify-content: center; }
+            body.sidebar-collapsed .sidebar-toggle i { transform: rotate(180deg); }
+        }
+
+        /* MOBILE SIDEBAR */
+        @media (max-width: 900px) {
+            .sidebar { position: fixed; top: 0; left: 0; width: 280px; height: 100vh; z-index: 9999; transform: translateX(-100%); display: flex; transition: transform 0.3s ease; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; height: 100vh; display: flex; flex-direction: column; }
+            .hamburger { display: block !important; }
+            .advanced-header-search { display: none; }
+            .real-clock { display: none; }
+            .sidebar-nav a span { display: inline-block !important; white-space: nowrap; }
+            .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9998; display: none; }
+            .sidebar-overlay.active { display: block; }
+            .sidebar-toggle { display: none !important; }
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <button class="sidebar-toggle" id="sidebarToggle" title="Toggle Sidebar (Ctrl+Shift+S)">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="sidebar-header">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <div class="brand-text">
+                    <span class="brand-title">E-Library</span>
+                    <span class="brand-sub">Read • Learn • Grow</span>
+                </div>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="bi bi-house-door"></i> <span>Home</span></a>
+            <a href="workspace.html"><i class="bi bi-layout-text-window-reverse"></i> <span>Reading Workspace</span> <span class="badge-new">New</span></a>
+            <a href="explore-books.html"><i class="bi bi-compass"></i> <span>Explore Books</span></a>
+            <a href="categories.html"><i class="bi bi-grid"></i> <span>Categories</span></a>
+            <div class="nav-divider"></div>
+            <span class="nav-label">My Library</span>
+            <a href="my-books.html"><i class="bi bi-journal-bookmark"></i> <span>My Books</span></a>
+            <a href="favourites.html"><i class="bi bi-heart"></i> <span>Favourites</span></a>
+            <a href="study-ai.html"><i class="bi bi-robot"></i> <span>Study with AI</span></a>
+            <a href="reading-goals.html"><i class="bi bi-bullseye"></i> <span>Reading Goals</span></a>
+            <a href="reading-reports.html" class="active"><i class="bi bi-bar-chart"></i> <span>Reading Reports</span></a>
+            <a href="notifications.html"><i class="bi bi-bell"></i> <span>Notifications</span> <span class="badge-dot">3</span></a>
+            <div class="nav-divider"></div>
+            <a href="settings.html"><i class="bi bi-gear"></i> <span>Settings</span></a>
+            <a href="sign-out.html" class="logout-link"><i class="bi bi-box-arrow-right"></i> <span data-i18n="nav.signout">Sign Out</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <i class="bi bi-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content" id="mainContent">
+        
+        <header class="top-header">
+            <button class="hamburger" id="hamburger">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="advanced-header-search">
+                <div class="search-input-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search books, authors, or topics...">
+                </div>
+                <div class="search-filters">
+                    <select><option>All Categories</option></select>
+                    <select><option>All Formats</option></select>
+                </div>
+                <button class="btn-search"><i class="bi bi-arrow-right"></i></button>
+            </div>
+            <div class="header-actions">
+                <div class="real-clock" id="realClock">
+                    <div class="clock-time" id="clockTime">00:00:00</div>
+                    <div class="clock-date" id="clockDate">Loading...</div>
+                </div>
+                <button class="icon-btn notification-btn">
+                    <i class="bi bi-bell"></i><span class="badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="User">
+                    <div class="user-info"><h4>John Doe</h4><span>Premium Member</span></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= READING REPORTS CONTENT ================= -->
+        <div class="dashboard-scroll">
+            
+            <div class="reports-header fade-up">
+                <div>
+                    <h1>Reading Reports</h1>
+                    <p>Analyze your reading habits, speed, and favorite genres.</p>
+                </div>
+                <button class="btn btn-outline" id="downloadReportBtn"><i class="bi bi-download"></i> Download PDF Report</button>
+            </div>
+
+            <!-- KPI STATS GRID -->
+            <div class="stats-grid fade-up delay-1">
+                <div class="stat-card">
+                    <div class="stat-icon icon-gold"><i class="bi bi-clock-history"></i></div>
+                    <div class="stat-info"><h3>142h</h3><p>Total Hours Read</p></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"><i class="bi bi-book"></i></div>
+                    <div class="stat-info"><h3>24</h3><p>Books Completed</p></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple"><i class="bi bi-speedometer2"></i></div>
+                    <div class="stat-info"><h3>45</h3><p>Avg Pages / Hour</p></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-green"><i class="bi bi-calendar-check"></i></div>
+                    <div class="stat-info"><h3>12</h3><p>Current Streak (Days)</p></div>
+                </div>
+            </div>
+
+            <!-- CHARTS LAYOUT -->
+            <div class="charts-layout fade-up delay-2">
+                
+                <!-- Line Chart: Monthly Progress -->
+                <div class="chart-widget">
+                    <div class="widget-header">
+                        <h2>Reading Progress (Last 6 Months)</h2>
+                    </div>
+                    <div class="line-chart-container">
+                        <svg viewBox="0 0 800 300" class="line-chart" preserveAspectRatio="none">
+                            <!-- Grid lines -->
+                            <line x1="0" y1="50" x2="800" y2="50" stroke="var(--glass-border)" stroke-width="1" stroke-dasharray="5,5"/>
+                            <line x1="0" y1="100" x2="800" y2="100" stroke="var(--glass-border)" stroke-width="1" stroke-dasharray="5,5"/>
+                            <line x1="0" y1="150" x2="800" y2="150" stroke="var(--glass-border)" stroke-width="1" stroke-dasharray="5,5"/>
+                            <line x1="0" y1="200" x2="800" y2="200" stroke="var(--glass-border)" stroke-width="1" stroke-dasharray="5,5"/>
+                            <line x1="0" y1="250" x2="800" y2="250" stroke="var(--glass-border)" stroke-width="1" stroke-dasharray="5,5"/>
+                            
+                            <!-- Area Under Curve -->
+                            <path class="chart-area" d="M0,250 L133,220 L266,180 L400,190 L533,120 L666,80 L800,100 L800,300 L0,300 Z" fill="rgba(76,175,80,0.1)"/>
+                            
+                            <!-- The Line -->
+                            <path class="chart-line" d="M0,250 L133,220 L266,180 L400,190 L533,120 L666,80 L800,100" fill="none" stroke="var(--primary-green)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            
+                            <!-- Data Points -->
+                            <circle cx="0" cy="250" r="6" fill="var(--bg-surface)" stroke="var(--primary-green)" stroke-width="3"/>
+                            <circle cx="133" cy="220" r="6" fill="var(--bg-surface)" stroke="var(--primary-green)" stroke-width="3"/>
+                            <circle cx="266" cy="180" r="6" fill="var(--bg-surface)" stroke="var(--primary-green)" stroke-width="3"/>
+                            <circle cx="400" cy="190" r="6" fill="var(--bg-surface)" stroke="var(--primary-green)" stroke-width="3"/>
+                            <circle cx="533" cy="120" r="6" fill="var(--bg-surface)" stroke="var(--primary-green)" stroke-width="3"/>
+                            <circle cx="666" cy="80" r="6" fill="var(--bg-surface)" stroke="var(--primary-green)" stroke-width="3"/>
+                            <circle cx="800" cy="100" r="6" fill="var(--bg-surface)" stroke="var(--primary-green)" stroke-width="3"/>
+                        </svg>
+                        <div class="line-chart-labels">
+                            <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Donut Chart: Genre Distribution -->
+                <div class="chart-widget">
+                    <div class="widget-header">
+                        <h2>Favorite Genres</h2>
+                    </div>
+                    <div class="donut-chart-container">
+                        <div class="donut-chart">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="donut-bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="donut-segment seg-fiction" cx="50" cy="50" r="40" stroke-dasharray="100 251" stroke-dashoffset="0"></circle>
+                                <circle class="donut-segment seg-business" cx="50" cy="50" r="40" stroke-dasharray="80 251" stroke-dashoffset="-100"></circle>
+                                <circle class="donut-segment seg-selfhelp" cx="50" cy="50" r="40" stroke-dasharray="60 251" stroke-dashoffset="-180"></circle>
+                                <circle class="donut-segment seg-other" cx="50" cy="50" r="40" stroke-dasharray="50 251" stroke-dashoffset="-240"></circle>
+                            </svg>
+                            <div class="donut-text">
+                                <h3>68%</h3>
+                                <p>Fiction</p>
+                            </div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="legend-item"><span class="dot" style="background:#e91e63"></span> Fiction</div>
+                            <div class="legend-item"><span class="dot" style="background:#2196f3"></span> Business</div>
+                            <div class="legend-item"><span class="dot" style="background:#4caf50"></span> Self-Help</div>
+                            <div class="legend-item"><span class="dot" style="background:#ffc107"></span> Other</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RECENT LOG TABLE -->
+            <div class="widget fade-up delay-3">
+                <div class="widget-header">
+                    <h2>Detailed Reading Log</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="reading-log-table">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Date Read</th>
+                                <th>Time Spent</th>
+                                <th>Speed (Pgs/hr)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Atomic Habits</strong></td>
+                                <td>Dec 8, 2024</td>
+                                <td>45 min</td>
+                                <td>52</td>
+                                <td><span class="badge success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>The Psychology of Money</strong></td>
+                                <td>Dec 7, 2024</td>
+                                <td>1h 20m</td>
+                                <td>38</td>
+                                <td><span class="badge success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Deep Work</strong></td>
+                                <td>Dec 6, 2024</td>
+                                <td>25 min</td>
+                                <td>42</td>
+                                <td><span class="badge warning">In Progress</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Think Like a Billionaire</strong></td>
+                                <td>Dec 5, 2024</td>
+                                <td>1h 10m</td>
+                                <td>35</td>
+                                <td><span class="badge success">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="reading-reports.js"></script>
+</body>
+</html>

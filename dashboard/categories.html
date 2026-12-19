@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | E-Library Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="categories.css">
+    
+    <style>
+        body.dashboard-body { margin: 0; padding: 0; background: var(--bg-body); height: 100vh; overflow: hidden; display: block; }
+        @media (min-width: 901px) {
+            .sidebar { position: fixed !important; top: 0; left: 0; width: 260px; height: 100vh; z-index: 1000; display: flex; transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; }
+            .main-content { margin-left: 260px; width: calc(100% - 260px); height: 100vh; display: flex; flex-direction: column; transition: margin-left 0.3s cubic-bezier(0.25, 1, 0.5, 1), width 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; }
+            body.sidebar-collapsed .sidebar { width: 80px; }
+            body.sidebar-collapsed .main-content { margin-left: 80px; width: calc(100% - 80px); }
+            body.sidebar-collapsed .brand-text, body.sidebar-collapsed .nav-label, body.sidebar-collapsed .sidebar-nav a span:not(.badge-new), body.sidebar-collapsed .theme-toggle i { display: none !important; }
+            body.sidebar-collapsed .sidebar-header { justify-content: center; padding: 0; }
+            body.sidebar-collapsed .sidebar-nav a { justify-content: center; padding: 12px 0; }
+            body.sidebar-collapsed .sidebar-footer { padding: 20px 0; justify-content: center; }
+            body.sidebar-collapsed .sidebar-toggle i { transform: rotate(180deg); }
+        }
+        @media (max-width: 900px) {
+            .sidebar { position: fixed; top: 0; left: 0; width: 280px; height: 100vh; z-index: 9999; transform: translateX(-100%); display: flex; transition: transform 0.3s ease; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; height: 100vh; display: flex; flex-direction: column; }
+            .hamburger { display: block !important; }
+            .advanced-header-search { display: none; }
+            .real-clock { display: none; }
+            .sidebar-nav a span { display: inline-block !important; white-space: nowrap; }
+            .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9998; display: none; }
+            .sidebar-overlay.active { display: block; }
+            .sidebar-toggle { display: none !important; }
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar" id="sidebar">
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="sidebar-header">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <div class="brand-text">
+                    <span class="brand-title">E-Library</span>
+                    <span class="brand-sub">Read • Learn • Grow</span>
+                </div>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="bi bi-house-door"></i> <span>Home</span></a>
+            <a href="workspace.html"><i class="bi bi-layout-text-window-reverse"></i> <span>Reading Workspace</span> <span class="badge-new">New</span></a>
+            <a href="explore-books.html"><i class="bi bi-compass"></i> <span>Explore Books</span></a>
+            <a href="categories.html" class="active"><i class="bi bi-grid"></i> <span>Categories</span></a>
+            <div class="nav-divider"></div>
+            <span class="nav-label">My Library</span>
+            <a href="my-books.html"><i class="bi bi-journal-bookmark"></i> <span>My Books</span></a>
+            <a href="favourites.html"><i class="bi bi-heart"></i> <span>Favourites</span></a>
+            <a href="study-ai.html"><i class="bi bi-robot"></i> <span>Study with AI</span></a>
+            <a href="reading-goals.html"><i class="bi bi-bullseye"></i> <span>Reading Goals</span></a>
+            <a href="reading-reports.html"><i class="bi bi-bar-chart"></i> <span>Reading Reports</span></a>
+            <a href="notifications.html"><i class="bi bi-bell"></i> <span>Notifications</span> <span class="badge-dot">3</span></a>
+            <div class="nav-divider"></div>
+            <a href="settings.html"><i class="bi bi-gear"></i> <span>Settings</span></a>
+            <a href="sign-out.html" class="logout-link"><i class="bi bi-box-arrow-right"></i> <span data-i18n="nav.signout">Sign Out</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <i class="bi bi-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content" id="mainContent">
+        <header class="top-header">
+            <button class="hamburger" id="hamburger"><i class="bi bi-list"></i></button>
+            <div class="advanced-header-search">
+                <div class="search-input-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search books, authors, or topics...">
+                </div>
+                <div class="search-filters">
+                    <select id="searchCategory">
+                        <option value="">All Categories</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="technology">Technology</option>
+                    </select>
+                    <select id="searchFormat">
+                        <option value="">All Formats</option>
+                        <option value="ebook">E-Book</option>
+                        <option value="pdf">PDF</option>
+                    </select>
+                </div>
+                <button class="btn-search" id="searchBtn"><i class="bi bi-arrow-right"></i></button>
+            </div>
+            <div class="header-actions">
+                <div class="real-clock" id="realClock">
+                    <div class="clock-time" id="clockTime">00:00:00</div>
+                    <div class="clock-date" id="clockDate">Loading...</div>
+                </div>
+                <button class="icon-btn notification-btn">
+                    <i class="bi bi-bell"></i><span class="badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="User">
+                    <div class="user-info"><h4>John Doe</h4><span>Premium Member</span></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-scroll">
+            <div class="cat-header fade-up">
+                <div>
+                    <h1>Browse Categories</h1>
+                    <p>Find exactly what you're looking for by exploring our curated subjects.</p>
+                </div>
+            </div>
+
+            <!-- SEARCH BAR -->
+            <div class="explore-filters fade-up delay-1">
+                <div class="search-input-group">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="categorySearchInput" placeholder="Search categories...">
+                </div>
+                <div class="filter-dropdowns">
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="science">Science</option>
+                        <option value="technology">Technology</option>
+                        <option value="history">History</option>
+                        <option value="business">Business</option>
+                    </select>
+                    <select id="sortBy">
+                        <option value="name-asc">Sort: A - Z</option>
+                        <option value="count-desc">Most Books</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- CATEGORIES GRID -->
+            <div class="cat-grid" id="categoryGrid"></div>
+
+            <!-- NO RESULTS -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="bi bi-search"></i>
+                <h3>No categories found</h3>
+                <p>Try searching for a different keyword.</p>
+            </div>
+
+            <!-- BOOKS IN CATEGORY -->
+            <div class="category-books-section" id="categoryBooksSection" style="display: none;">
+                <div class="section-title-row">
+                    <h2 id="selectedCategoryTitle">Books in Category</h2>
+                    <button class="btn btn-outline" id="backToCategoriesBtn"><i class="bi bi-arrow-left"></i> Back to Categories</button>
+                </div>
+                <div class="explore-grid" id="categoryBookGrid"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= BOOK DETAILS MODAL ================= -->
+    <div class="modal-overlay" id="bookDetailsModal">
+        <div class="modal-content book-details-modal">
+            <button class="close-modal" id="closeBookModal"><i class="bi bi-x-lg"></i></button>
+            <div class="modal-body">
+                <div class="modal-cover">
+                    <img id="modalCoverImg" src="" alt="Book Cover">
+                    <div class="availability-badge" id="modalAvailability">Available</div>
+                </div>
+                <div class="modal-info">
+                    <span class="modal-category" id="modalCategory">Category</span>
+                    <h2 id="modalTitle">Book Title</h2>
+                    <p class="modal-author" id="modalAuthor">Author Name</p>
+                    <div class="modal-stats">
+                        <span class="rating"><i class="bi bi-star-fill"></i> <span id="modalRating">4.8</span></span>
+                        <span class="pages"><i class="bi bi-file-text"></i> <span id="modalPages">320</span> pages</span>
+                        <span class="language"><i class="bi bi-translate"></i> <span id="modalLang">English</span></span>
+                    </div>
+                    <div class="modal-description">
+                        <h4>About this book</h4>
+                        <p id="modalDesc"></p>
+                    </div>
+                    <div class="modal-metadata">
+                        <div class="meta-item"><span>Publisher</span> <strong id="modalPublisher"></strong></div>
+                        <div class="meta-item"><span>Year</span> <strong id="modalYear"></strong></div>
+                        <div class="meta-item"><span>ISBN</span> <strong id="modalISBN"></strong></div>
+                        <div class="meta-item"><span>Format</span> <strong id="modalFormat"></strong></div>
+                        <div class="meta-item"><span>Available Copies</span> <strong id="modalAvailable"></strong></div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-outline" id="modalBorrowBtn"><i class="bi bi-download"></i> Borrow & Download</button>
+                        <button class="btn btn-primary" id="modalReadBtn"><i class="bi bi-book-half"></i> Read Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="categories.js"></script>
+</body>
+</html>

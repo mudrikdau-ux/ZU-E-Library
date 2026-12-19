@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Library | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Inline theme init — applies saved theme BEFORE first paint, no external file -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+
+    <!-- Dashboard styles (contains both light + dark theme tokens) -->
+    <link rel="stylesheet" href="dashboard.css">
+
+    <style>
+        body.dashboard-body { margin: 0; padding: 0; background: var(--bg-body); height: 100vh; overflow: hidden; display: block; }
+        @media (min-width: 901px) {
+            .sidebar { position: fixed !important; top: 0; left: 0; width: 260px; height: 100vh; z-index: 1000; display: flex; transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; }
+            .main-content { margin-left: 260px; width: calc(100% - 260px); height: 100vh; display: flex; flex-direction: column; transition: margin-left 0.3s cubic-bezier(0.25, 1, 0.5, 1), width 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; }
+            body.sidebar-collapsed .sidebar { width: 80px; }
+            body.sidebar-collapsed .main-content { margin-left: 80px; width: calc(100% - 80px); }
+            body.sidebar-collapsed .brand-text, body.sidebar-collapsed .nav-label, body.sidebar-collapsed .sidebar-nav a span:not(.badge-new), body.sidebar-collapsed .theme-toggle i { display: none !important; }
+            body.sidebar-collapsed .sidebar-header { justify-content: center; padding: 0; }
+            body.sidebar-collapsed .sidebar-nav a { justify-content: center; padding: 12px 0; }
+            body.sidebar-collapsed .sidebar-footer { padding: 20px 0; justify-content: center; }
+            body.sidebar-collapsed .sidebar-toggle i { transform: rotate(180deg); }
+        }
+        @media (max-width: 900px) {
+            .sidebar { position: fixed; top: 0; left: 0; width: 280px; height: 100vh; z-index: 9999; transform: translateX(-100%); display: flex; transition: transform 0.3s ease; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; height: 100vh; display: flex; flex-direction: column; }
+            .hamburger { display: block !important; }
+            .advanced-header-search { display: none; }
+            .real-clock { display: none; }
+            .sidebar-nav a span { display: inline-block !important; white-space: nowrap; }
+            .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9998; display: none; }
+            .sidebar-overlay.active { display: block; }
+            .sidebar-toggle { display: none !important; }
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <button class="sidebar-toggle" id="sidebarToggle" title="Toggle Sidebar (Ctrl+Shift+S)">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div class="sidebar-header">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <div class="brand-text">
+                    <span class="brand-title">E-Library</span>
+                    <span class="brand-sub">Read • Learn • Grow</span>
+                </div>
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="active"><i class="bi bi-house-door"></i> <span data-i18n="nav.home">Home</span></a>
+            <a href="workspace.html"><i class="bi bi-layout-text-window-reverse"></i> <span data-i18n="nav.workspace">Reading Workspace</span> <span class="badge-new" data-i18n="nav.new">New</span></a>
+            <a href="explore-books.html"><i class="bi bi-compass"></i> <span data-i18n="nav.explore">Explore Books</span></a>
+            <a href="categories.html"><i class="bi bi-grid"></i> <span data-i18n="nav.categories">Categories</span></a>
+
+            <div class="nav-divider"></div>
+            <span class="nav-label" data-i18n="nav.myLibrary">My Library</span>
+
+            <a href="my-books.html"><i class="bi bi-journal-bookmark"></i> <span data-i18n="nav.myBooks">My Books</span></a>
+            <a href="favourites.html"><i class="bi bi-heart"></i> <span data-i18n="nav.favourites">Favourites</span></a>
+            <a href="study-ai.html"><i class="bi bi-robot"></i> <span data-i18n="nav.studyAI">Study with AI</span></a>
+            <a href="reading-goals.html"><i class="bi bi-bullseye"></i> <span data-i18n="nav.goals">Reading Goals</span></a>
+            <a href="reading-reports.html"><i class="bi bi-bar-chart"></i> <span data-i18n="nav.reports">Reading Reports</span></a>
+            <a href="notifications.html"><i class="bi bi-bell"></i> <span data-i18n="nav.notifications">Notifications</span> <span class="badge-dot">3</span></a>
+
+            <div class="nav-divider"></div>
+            <a href="settings.html"><i class="bi bi-gear"></i> <span data-i18n="nav.settings">Settings</span></a>
+            <a href="sign-out.html" class="logout-link"><i class="bi bi-box-arrow-right"></i> <span data-i18n="nav.signout">Sign Out</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <i class="bi bi-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content" id="mainContent">
+        <header class="top-header">
+            <button class="hamburger" id="hamburger"><i class="bi bi-list"></i></button>
+
+            <div class="advanced-header-search">
+                <div class="search-input-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search books, authors, or topics...">
+                </div>
+                <div class="search-filters">
+                    <select id="searchCategory">
+                        <option value="">All Categories</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="technology">Technology</option>
+                    </select>
+                    <select id="searchFormat">
+                        <option value="">All Formats</option>
+                        <option value="ebook">E-Book</option>
+                        <option value="pdf">PDF</option>
+                    </select>
+                </div>
+                <button class="btn-search" id="searchBtn"><i class="bi bi-arrow-right"></i></button>
+            </div>
+
+            <div class="header-actions">
+                <button class="lang-toggle-btn" id="langToggle" title="Switch language">
+                    <i class="bi bi-translate"></i>
+                    <span>EN</span>
+                </button>
+                <div class="real-clock" id="realClock">
+                    <div class="clock-time" id="clockTime">00:00:00</div>
+                    <div class="clock-date" id="clockDate">Loading...</div>
+                </div>
+                <button class="icon-btn notification-btn" onclick="window.location.href='notifications.html'">
+                    <i class="bi bi-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <div class="user-profile" onclick="window.location.href='settings.html'" style="cursor:pointer;">
+                    <img id="headerAvatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="User">
+                    <div class="user-info">
+                        <h4 id="headerName">Mudrik Dau</h4>
+                        <span>Student</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-scroll">
+
+            <!-- WELCOME BANNER -->
+            <section class="welcome-banner fade-up">
+                <div class="banner-content">
+                    <div class="badge-welcome"><i class="bi bi-stars"></i> Welcome back</div>
+                    <h1 id="welcomeHeading">Welcome Back, Mudrik! 👋</h1>
+                    <p>Discover, read and grow with E-Library — your intelligent digital library. You have read <strong>12 books</strong> this month.</p>
+                    <div class="banner-actions">
+                        <a href="explore-books.html" class="btn btn-primary"><i class="bi bi-book"></i> Explore Books</a>
+                        <a href="workspace.html" class="btn btn-outline"><i class="bi bi-layout-text-window-reverse"></i> Open Workspace</a>
+                    </div>
+                </div>
+                <div class="banner-visual">
+                    <div class="glowing-book-wrapper">
+                        <img src="../assets/photo.png" alt="Glowing Book">
+                        <div class="glow-ring"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STATS -->
+            <section class="stats-grid">
+                <div class="stat-card fade-up delay-1">
+                    <div class="stat-icon icon-gold"><i class="bi bi-journal-bookmark"></i></div>
+                    <div class="stat-info"><h3 class="counter" data-target="12500">0</h3><p>Books Available</p></div>
+                </div>
+                <div class="stat-card fade-up delay-2">
+                    <div class="stat-icon icon-blue"><i class="bi bi-people"></i></div>
+                    <div class="stat-info"><h3 class="counter" data-target="50000">0</h3><p>Active Readers</p></div>
+                </div>
+                <div class="stat-card fade-up delay-3">
+                    <div class="stat-icon icon-purple"><i class="bi bi-bank"></i></div>
+                    <div class="stat-info"><h3 class="counter" data-target="120">0</h3><p>Libraries</p></div>
+                </div>
+                <div class="stat-card fade-up delay-4">
+                    <div class="stat-icon icon-yellow"><i class="bi bi-star-fill"></i></div>
+                    <div class="stat-info"><h3>4.8/5</h3><p>User Rating</p></div>
+                </div>
+            </section>
+
+            <!-- FEATURED BOOKS + PROGRESS -->
+            <div class="widgets-grid">
+                <section class="widget featured-books fade-up delay-1">
+                    <div class="widget-header">
+                        <h2><i class="bi bi-fire text-gold"></i> Featured Books</h2>
+                        <a href="explore-books.html" class="view-all">View All <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="books-carousel">
+                        <div class="book-card">
+                            <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=300&q=80" alt="Atomic Habits">
+                            <h4>Atomic Habits</h4>
+                            <p>James Clear</p>
+                            <a href="workspace.html" class="btn btn-sm btn-outline">Read Now</a>
+                        </div>
+                        <div class="book-card">
+                            <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=300&q=80" alt="Think Like a Billionaire">
+                            <h4>Think Like a Billionaire</h4>
+                            <p>Donald Trump</p>
+                            <a href="workspace.html" class="btn btn-sm btn-outline">Read Now</a>
+                        </div>
+                        <div class="book-card">
+                            <img src="https://images.unsplash.com/photo-1592496431122-2349e0fbc666?auto=format&fit=crop&w=300&q=80" alt="The Psychology of Money">
+                            <h4>The Psychology of Money</h4>
+                            <p>Morgan Housel</p>
+                            <a href="workspace.html" class="btn btn-sm btn-outline">Read Now</a>
+                        </div>
+                        <div class="book-card">
+                            <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=300&q=80" alt="Deep Work">
+                            <h4>Deep Work</h4>
+                            <p>Cal Newport</p>
+                            <a href="workspace.html" class="btn btn-sm btn-outline">Read Now</a>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="right-column">
+                    <section class="widget reading-progress fade-up delay-2">
+                        <div class="widget-header">
+                            <h2>Your Reading Progress</h2>
+                            <a href="reading-reports.html" class="view-all">Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                        <div class="progress-content">
+                            <div class="circular-progress">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="90"></circle>
+                                </svg>
+                                <div class="progress-text"><h3>68%</h3><p>Overall</p></div>
+                            </div>
+                            <div class="progress-stats">
+                                <div class="p-stat"><i class="bi bi-journal-check text-gold"></i><div><h4>24 / 35</h4><p>Books Read</p></div></div>
+                                <div class="p-stat"><i class="bi bi-clock-history text-blue"></i><div><h4>85h 30m</h4><p>Reading Time</p></div></div>
+                            </div>
+                        </div>
+                        <div class="progress-footer">
+                            <i class="bi bi-trophy-fill"></i>
+                            <div><h4>Keep Going!</h4><p>You're doing great this week.</p></div>
+                        </div>
+                    </section>
+
+                    <section class="widget ai-assistant fade-up delay-3">
+                        <div class="widget-header"><h2><i class="bi bi-robot"></i> AI Study Assistant</h2></div>
+                        <p>Ask me anything about your books, summaries, or get study help!</p>
+                        <div class="ai-visual">
+                            <div class="robot-face"><div class="robot-eye"></div><div class="robot-eye"></div></div>
+                        </div>
+                        <a href="study-ai.html" class="btn btn-primary w-100"><i class="bi bi-chat-dots"></i> Chat with AI</a>
+                    </section>
+                </div>
+            </div>
+
+            <!-- CATEGORIES + ACTIVITY -->
+            <div class="bottom-grid">
+                <section class="widget popular-categories fade-up delay-1">
+                    <div class="widget-header">
+                        <h2>Popular Categories</h2>
+                        <a href="categories.html" class="view-all">View All <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="category-list">
+                        <a href="categories.html" class="cat-item"><div class="cat-icon icon-pink"><i class="bi bi-book"></i></div><span>Fiction</span></a>
+                        <a href="categories.html" class="cat-item"><div class="cat-icon icon-blue"><i class="bi bi-eyedropper"></i></div><span>Science</span></a>
+                        <a href="categories.html" class="cat-item"><div class="cat-icon icon-purple"><i class="bi bi-cpu"></i></div><span>Technology</span></a>
+                        <a href="categories.html" class="cat-item"><div class="cat-icon icon-green"><i class="bi bi-flower1"></i></div><span>Self-Help</span></a>
+                        <a href="categories.html" class="cat-item"><div class="cat-icon icon-orange"><i class="bi bi-bank"></i></div><span>History</span></a>
+                    </div>
+                </section>
+
+                <section class="widget recent-activity fade-up delay-2">
+                    <div class="widget-header">
+                        <h2>Recent Activity</h2>
+                        <a href="notifications.html" class="view-all">View All <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="act-icon bg-blue"><i class="bi bi-book"></i></div>
+                            <div class="act-info"><p>You finished reading <strong>Atomic Habits</strong></p><span>2h ago</span></div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon bg-pink"><i class="bi bi-heart"></i></div>
+                            <div class="act-info"><p>You added <strong>The 7 Habits</strong> to favourites</p><span>3h ago</span></div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="act-icon bg-gold"><i class="bi bi-building"></i></div>
+                            <div class="act-info"><p>You visited the main library</p><span>5h ago</span></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

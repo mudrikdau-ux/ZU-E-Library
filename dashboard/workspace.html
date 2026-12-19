@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <title>Reading Workspace | E-Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="workspace.css">
+</head>
+<body class="workspace-body">
+
+    <!-- ================= TOP BAR ================= -->
+    <header class="ws-topbar">
+        <div class="ws-topbar-left">
+            <a href="index.html" class="ws-back-btn" aria-label="Exit">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <button class="ws-book-info" id="switchBookBtn" title="Switch to another book">
+                <img id="topbarBookCover" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=60&q=80" alt="">
+                <div>
+                    <h4 id="topbarBookTitle">Atomic Habits</h4>
+                    <p id="topbarBookAuthor">James Clear · Chapter 3</p>
+                </div>
+                <i class="bi bi-chevron-down" style="font-size:12px; opacity:0.6; margin-left:6px;"></i>
+            </button>
+        </div>
+
+        <div class="ws-topbar-center">
+            <button class="ws-tool-btn" id="prevPageBtn" aria-label="Previous">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <span class="ws-page-counter">
+                <span id="currentPageNum">147</span> / <span id="totalPagesNum">294</span>
+            </span>
+            <button class="ws-tool-btn" id="nextPageBtn" aria-label="Next">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="ws-topbar-right">
+            <div class="ws-progress-mini">
+                <div class="ws-progress-mini-bar" id="readingProgressMini"></div>
+            </div>
+            <button class="ws-tool-btn" id="searchBtn" aria-label="Search inside book" title="Search in book (Ctrl+F)">
+                <i class="bi bi-search"></i>
+            </button>
+            <button class="ws-tool-btn" id="bookmarkBtn" aria-label="Bookmark">
+                <i class="bi bi-bookmark"></i>
+            </button>
+            <button class="ws-tool-btn" id="settingsBtn" aria-label="Settings">
+                <i class="bi bi-sliders"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= MAIN READING AREA ================= -->
+    <main class="ws-main">
+
+        <!-- DESKTOP LEFT SIDEBAR -->
+        <aside class="ws-sidebar-left">
+            <button class="ws-side-btn active" data-panel="toc" title="Table of Contents">
+                <i class="bi bi-list-ol"></i>
+                <span>TOC</span>
+            </button>
+            <button class="ws-side-btn" data-panel="highlights" title="Highlights">
+                <i class="bi bi-highlighter"></i>
+                <span>Notes</span>
+            </button>
+            <button class="ws-side-btn" data-panel="notes" title="My Notes">
+                <i class="bi bi-journal-text"></i>
+                <span>Journal</span>
+            </button>
+            <button class="ws-side-btn" data-panel="ai" title="AI Assistant">
+                <i class="bi bi-robot"></i>
+                <span>AI</span>
+            </button>
+            <button class="ws-side-btn" data-panel="dictionary" title="Dictionary">
+                <i class="bi bi-book"></i>
+                <span>Dict</span>
+            </button>
+        </aside>
+
+        <!-- BOOK SCENE -->
+        <div class="ws-book-scene" id="readerArea">
+            <div class="book-container">
+
+                <!-- LEFT PAGE -->
+                <div class="book-page book-page-left" data-page="147">
+                    <div class="page-content">
+                        <div class="page-chapter">Chapter 3</div>
+                        <h2>The Man in the Mirror</h2>
+                        <p>Habits are the compound interest of self-improvement. Getting 1 percent better every day counts for a lot in the end.</p>
+                        <p>If you want better results, then forget about setting goals. Focus on your system instead. <span class="highlightable">You do not rise to the level of your goals. You fall to the level of your systems.</span></p>
+                        <p>The most effective way to change your habits is to focus not on what you want to achieve, but on who you wish to become.</p>
+                        <p>Your identity emerges out of your habits. Every action is a vote for the type of person you wish to become.</p>
+                        <div class="page-number">147</div>
+                    </div>
+                </div>
+
+                <!-- RIGHT PAGE -->
+                <div class="book-page book-page-right" data-page="148">
+                    <div class="page-content">
+                        <p>Habits are the foundation of identity. By repeating the same habit, you reinforce the identity associated with it.</p>
+                        <p>True behavior change is identity change. You might start a habit because of motivation, but the only reason you'll stick with one is that it becomes part of your identity.</p>
+                        <p>Imagine two people resisting a cigarette. The first says "No thanks, I'm trying to quit." The second says "No thanks, I'm not a smoker." The second person has made a shift in identity.</p>
+                        <p>The goal is not to read a book, the goal is to <span class="highlightable">become a reader</span>. The goal is not to run a marathon, the goal is to become a runner.</p>
+                        <div class="page-number">148</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ================= MOBILE BOTTOM NAVIGATION ================= -->
+    <nav class="ws-bottom-nav">
+        <button class="nav-btn active" data-panel="toc">
+            <i class="bi bi-list-ol"></i>
+            <span>TOC</span>
+        </button>
+        <button class="nav-btn" data-panel="highlights">
+            <i class="bi bi-highlighter"></i>
+            <span>Notes</span>
+        </button>
+        <button class="nav-btn" data-panel="notes">
+            <i class="bi bi-journal-text"></i>
+            <span>Journal</span>
+        </button>
+        <button class="nav-btn" data-panel="ai">
+            <i class="bi bi-robot"></i>
+            <span>AI</span>
+        </button>
+        <button class="nav-btn" data-panel="dictionary">
+            <i class="bi bi-book"></i>
+            <span>Dict</span>
+        </button>
+    </nav>
+
+    <!-- ================= SLIDE-UP PANEL ================= -->
+    <div class="panel-backdrop" id="panelBackdrop"></div>
+    <aside class="ws-panel" id="contextPanel">
+        <div class="panel-handle"></div>
+        <div class="panel-header">
+            <h3 id="panelTitle">Table of Contents</h3>
+            <button class="ws-close-panel" id="closePanelBtn" aria-label="Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="panel-body" id="panelBody"></div>
+    </aside>
+
+    <!-- ================= SEARCH MODAL ================= -->
+    <div class="ws-search-overlay" id="searchOverlay">
+        <div class="ws-search-modal" role="dialog" aria-modal="true" aria-label="Search in book">
+            <div class="ws-search-header">
+                <i class="bi bi-search"></i>
+                <input type="text" id="wsSearchInput" placeholder="Search words, phrases, or page number..." autocomplete="off" autofocus>
+                <button class="ws-search-clear" id="wsSearchClear" title="Clear" aria-label="Clear">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+                <button class="ws-search-close" id="wsSearchClose" title="Close (Esc)" aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="ws-search-summary" id="wsSearchSummary">Type to search the book</div>
+            <div class="ws-search-results" id="wsSearchResults"></div>
+            <div class="ws-search-footer">
+                <span><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> jump · <kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= HIGHLIGHT MENU ================= -->
+    <div class="highlight-menu" id="highlightMenu">
+        <button class="hm-btn" data-action="highlight" data-color="#fef08a" aria-label="Yellow">
+            <span class="color-dot" style="background:#fef08a"></span>
+        </button>
+        <button class="hm-btn" data-action="highlight" data-color="#86efac" aria-label="Green">
+            <span class="color-dot" style="background:#86efac"></span>
+        </button>
+        <button class="hm-btn" data-action="highlight" data-color="#93c5fd" aria-label="Blue">
+            <span class="color-dot" style="background:#93c5fd"></span>
+        </button>
+        <div class="hm-divider"></div>
+        <button class="hm-btn" data-action="ai" aria-label="Ask AI">
+            <i class="bi bi-robot"></i>
+        </button>
+        <button class="hm-btn" data-action="dictionary" aria-label="Dictionary">
+            <i class="bi bi-book"></i>
+        </button>
+        <button class="hm-btn" data-action="google" aria-label="Google">
+            <i class="bi bi-google"></i>
+        </button>
+        <button class="hm-btn" data-action="note" aria-label="Note">
+            <i class="bi bi-journal-plus"></i>
+        </button>
+    </div>
+
+    <!-- ================= SETTINGS PANEL ================= -->
+    <div class="settings-panel" id="settingsPanel">
+        <h3>Reading Settings</h3>
+        <div class="setting-group">
+            <label>Font Size</label>
+            <input type="range" id="fontSizeSlider" min="14" max="24" value="17">
+            <span id="fontSizeValue">17px</span>
+        </div>
+        <div class="setting-group">
+            <label>Line Height</label>
+            <input type="range" id="lineHeightSlider" min="1.4" max="2.4" step="0.1" value="1.8">
+            <span id="lineHeightValue">1.8</span>
+        </div>
+        <div class="setting-group">
+            <label>Page Background</label>
+            <div class="theme-swatches">
+                <button class="theme-swatch active" data-bg="#fdfbf7" data-text="#333" style="background:#fdfbf7; color:#333;">Aa</button>
+                <button class="theme-swatch" data-bg="#1a1a1a" data-text="#e5e5e5" style="background:#1a1a1a; color:#e5e5e5;">Aa</button>
+                <button class="theme-swatch" data-bg="#fef3c7" data-text="#451a03" style="background:#fef3c7; color:#451a03;">Aa</button>
+                <button class="theme-swatch" data-bg="#dbeafe" data-text="#1e3a8a" style="background:#dbeafe; color:#1e3a8a;">Aa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST ================= -->
+    <div class="ws-toast" id="wsToast"></div>
+
+    <script src="workspace.js"></script>
+</body>
+</html>

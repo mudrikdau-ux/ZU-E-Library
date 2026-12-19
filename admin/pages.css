@@ -1,0 +1,97 @@
+/* =======================================================
+   MODAL STYLES
+   ======================================================= */
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+
+.modal-content {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 20px;
+    padding: 32px;
+    width: 90%; max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.modal-overlay.active .modal-content { transform: scale(1); }
+
+.modal-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--admin-surface-2); border: 1px solid var(--admin-border);
+    color: var(--admin-text); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.2s;
+}
+.modal-close:hover { background: var(--admin-danger); color: #fff; border-color: var(--admin-danger); }
+.modal-content h2 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 8px; }
+.modal-content > p { color: var(--admin-text-muted); font-size: 14px; margin-bottom: 20px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.admin-form-group { display: flex; flex-direction: column; gap: 8px; }
+.admin-form-group label { font-size: 12px; color: var(--admin-text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.admin-form-group input, .admin-form-group select, .admin-form-group textarea {
+    background: var(--admin-surface-2);
+    border: 1px solid var(--admin-border);
+    color: var(--admin-text);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px; outline: none;
+    transition: 0.2s;
+    font-family: inherit;
+}
+.admin-form-group input:focus, .admin-form-group select:focus, .admin-form-group textarea:focus {
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
+}
+.modal-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+
+/* =======================================================
+   ANALYTICS CHARTS
+   ======================================================= */
+.chart-container {
+    height: 250px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--admin-border);
+}
+.chart-bar-col { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; }
+.chart-bar {
+    width: 100%;
+    max-width: 60px;
+    background: linear-gradient(180deg, var(--admin-primary), var(--admin-primary-hover));
+    border-radius: 8px 8px 0 0;
+    transition: height 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    min-height: 8px;
+}
+.chart-bar:hover { opacity: 0.8; }
+.chart-bar-label { font-size: 11px; color: var(--admin-text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+/* Horizontal bar chart for categories */
+.cat-chart { display: flex; flex-direction: column; gap: 16px; }
+.cat-chart-row { display: flex; align-items: center; gap: 16px; }
+.cat-chart-label { width: 140px; font-size: 13px; color: var(--admin-text-muted); font-weight: 600; }
+.cat-chart-bar-wrap { flex: 1; height: 12px; background: var(--admin-surface-2); border-radius: 6px; overflow: hidden; }
+.cat-chart-bar { height: 100%; background: linear-gradient(90deg, var(--admin-primary), var(--admin-primary-hover)); border-radius: 6px; width: 0; transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cat-chart-value { font-size: 13px; font-weight: 600; color: var(--admin-primary); width: 60px; text-align: right; }
+
+/* Responsive */
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .cat-chart-label { width: 90px; font-size: 12px; }
+}

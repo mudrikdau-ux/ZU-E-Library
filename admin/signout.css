@@ -1,0 +1,195 @@
+/* ============================================================
+   SIGN-OUT SCREEN — E-Library Admin
+   Depends on admin.css variables (--admin-*)
+   ============================================================ */
+
+.signout-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--admin-bg);
+    padding: 24px;
+}
+
+.signout-screen {
+    width: 100%;
+    max-width: 460px;
+}
+
+.signout-card {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 22px;
+    padding: 40px 34px 30px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    animation: signoutCardIn 0.35s ease;
+}
+
+@keyframes signoutCardIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Icon */
+.signout-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.14);
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    animation: signoutPulse 2s ease-in-out infinite;
+}
+
+@keyframes signoutPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+    50% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+}
+
+.signout-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--admin-text);
+    margin: 0 0 10px;
+}
+
+.signout-card > p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--admin-text-muted);
+    margin: 0 0 24px;
+}
+
+/* User chip */
+.signout-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--admin-surface-2);
+    border: 1px solid var(--admin-border);
+    margin-bottom: 26px;
+    text-align: left;
+}
+
+.signout-user img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--admin-primary);
+    flex-shrink: 0;
+}
+
+.signout-user h4 {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--admin-text);
+}
+
+.signout-user span {
+    font-size: 12px;
+    color: var(--admin-text-muted);
+}
+
+/* Actions */
+.signout-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.signout-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.signout-btn-cancel {
+    background: var(--admin-surface-2);
+    color: var(--admin-text);
+    border: 1px solid var(--admin-border);
+}
+
+.signout-btn-cancel:hover {
+    background: var(--admin-border);
+    transform: translateY(-1px);
+}
+
+.signout-btn-confirm {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+}
+
+.signout-btn-confirm:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(239, 68, 68, 0.45);
+}
+
+.signout-btn-confirm:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.signout-btn-confirm .spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: signoutSpin 0.7s linear infinite;
+}
+
+@keyframes signoutSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Hint */
+.signout-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--admin-text-muted);
+    margin: 0;
+    opacity: 0.85;
+}
+
+.signout-hint i {
+    color: var(--admin-primary);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .signout-card {
+        padding: 32px 22px 24px;
+    }
+    .signout-actions {
+        flex-direction: column-reverse;
+    }
+    .signout-btn {
+        width: 100%;
+    }
+}

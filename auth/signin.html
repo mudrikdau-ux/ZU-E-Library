@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Zanzibar University E-Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="auth.css">
+
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        <!-- LEFT: Visual banner -->
+        <div class="auth-visual">
+            <div class="auth-visual-top">
+                <a href="../index.html" class="auth-brand">
+                    <img src="../assets/photo.png" alt="Zanzibar University Logo" class="auth-logo">
+                    <div class="auth-brand-text">
+                        <span class="auth-brand-name" data-i18n="brand.university">Zanzibar University</span>
+                        <span class="auth-brand-sub" data-i18n="brand.library">E-Library</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="auth-quote">
+                <i class="bi bi-quote quote-icon"></i>
+                <h2 data-i18n="auth.quoteSignIn">"A reader lives a thousand lives before he dies. The man who never reads lives only one."</h2>
+                <p data-i18n="auth.quoteSignInAuthor">— George R.R. Martin</p>
+            </div>
+
+            <div class="auth-visual-bottom">
+                <div class="auth-trust">
+                    <div class="trust-item">
+                        <i class="bi bi-shield-check"></i>
+                        <span data-i18n="auth.trustSecure">Secure ZU Portal</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="bi bi-book"></i>
+                        <span data-i18n="auth.trustEbooks">1,500+ eBooks</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="bi bi-people"></i>
+                        <span data-i18n="auth.trustStudents">5,000+ Students</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="auth-form-side">
+            <a href="../index.html" class="auth-back-link">
+                <i class="bi bi-arrow-left"></i> <span data-i18n="auth.backToHome">Back to Home</span>
+            </a>
+
+            <div class="auth-header">
+                <h1 data-i18n="auth.welcomeBack">Welcome Back</h1>
+                <p data-i18n="auth.signInSubtitle">Sign in to continue your reading journey at Zanzibar University.</p>
+            </div>
+
+            <div class="social-login">
+                <button type="button" class="social-btn" disabled>
+                    <i class="bi bi-google"></i> Google
+                </button>
+                <button type="button" class="social-btn" disabled>
+                    <i class="bi bi-apple"></i> Apple
+                </button>
+            </div>
+            <p class="social-note"><i class="bi bi-info-circle"></i> <span data-i18n="auth.socialSoon">Social sign-in coming soon</span></p>
+
+            <div class="divider" data-i18n="auth.orSignInWith">or sign in with email</div>
+
+            <form id="signinForm" novalidate>
+                <div class="input-group">
+                    <input type="text" id="loginId" data-i18n-placeholder="auth.emailOrUsername" placeholder="Email or Username" autocomplete="username" required>
+                    <i class="bi bi-person"></i>
+                    <span class="error-text" data-i18n="auth.errLoginIdRequired">Please enter your email or username.</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" data-i18n-placeholder="auth.password" placeholder="Password" autocomplete="current-password" required>
+                    <i class="bi bi-lock"></i>
+                    <button type="button" class="toggle-password" data-target="password" aria-label="Show password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                    <span class="error-text" data-i18n="auth.errPasswordRequired">Password is required.</span>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="rememberMe">
+                        <span data-i18n="auth.rememberMe">Remember Me</span>
+                    </label>
+                    <a href="#" id="forgotLink" data-i18n="auth.forgotPassword">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span data-i18n="auth.signInBtn">Sign In</span>
+                    <i class="bi bi-box-arrow-in-right"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <span data-i18n="auth.newToLibrary">New to ZU E-Library?</span>
+                <a href="signup.html" data-i18n="auth.createAccount">Create an account</a>
+            </div>
+
+            <div class="auth-meta">
+                <i class="bi bi-envelope"></i>
+                <span>
+                    <span data-i18n="auth.needHelp">Need help?</span>
+                    <a href="mailto:library@zanvarsity.ac.tz">library@zanvarsity.ac.tz</a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS OVERLAY -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="entering-library">
+            <div class="book-door">
+                <div class="door-left"></div>
+                <div class="door-right"></div>
+            </div>
+            <div class="success-text">
+                <h2 data-i18n="auth.welcomeLibrary">Welcome to Your Library</h2>
+                <p data-i18n="auth.enteringSpace">Entering your personal reading space...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORGOT PASSWORD MODAL -->
+    <div class="terms-modal" id="forgotModal">
+        <div class="terms-content" style="max-width:440px;">
+            <div class="terms-header">
+                <h3 data-i18n="auth.forgotTitle">Forgot Password</h3>
+                <button class="close-terms" id="closeForgot" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div style="padding: 4px 0 20px; color: var(--text-muted); font-size: 14px; line-height: 1.6;">
+                <p style="margin-bottom: 16px;" data-i18n="auth.forgotDesc">Enter your Zanzibar University email address. We'll send you instructions to reset your password.</p>
+                <div class="input-group" style="margin-bottom: 16px;">
+                    <input type="email" id="resetEmail" data-i18n-placeholder="auth.resetEmail" placeholder="you@zanvarsity.ac.tz">
+                    <i class="bi bi-envelope"></i>
+                </div>
+            </div>
+            <div class="terms-footer">
+                <span style="font-size: 12px;">
+                    <span data-i18n="auth.orContact">Or contact</span>
+                    <a href="mailto:library@zanvarsity.ac.tz" style="color: var(--primary-green); text-decoration: none;">library@zanvarsity.ac.tz</a>
+                </span>
+                <button class="btn-accept enabled" id="sendResetBtn" data-i18n="auth.sendResetLink">Send Reset Link</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script order: main → i18n → auth → loader -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="auth.js"></script>
+    <script src="../assets/js/loader.js"></script>
+<script src="../assets/js/chatbot-language.js"></script>
+<script src="../assets/js/chatbot-knowledge.js"></script>
+<script src="../assets/js/chatbot.js"></script>
+
+    
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | E-Library</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="admin-body">
+
+    <div class="login-container">
+        
+        <!-- LEFT: Visual -->
+        <div class="login-visual">
+            <div class="login-visual-content">
+                <div class="admin-badge">
+                    <i class="bi bi-shield-lock-fill"></i> Restricted Access
+                </div>
+                <h1>Library<br>Administrator</h1>
+                <p>Manage users, curate the catalogue, monitor borrowings, and generate analytics — all from one powerful dashboard.</p>
+                
+                <div class="visual-features">
+                    <div class="v-feature"><i class="bi bi-check-circle-fill"></i> Secure OTP Verification</div>
+                    <div class="v-feature"><i class="bi bi-check-circle-fill"></i> Role-Based Access</div>
+                    <div class="v-feature"><i class="bi bi-check-circle-fill"></i> Encrypted Sessions</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="login-form-side">
+            <div class="login-card">
+                
+                <div class="login-brand">
+                    <i class="bi bi-shield-lock"></i>
+                    <div>
+                        <h2>E-Library Admin</h2>
+                        <span>Control Center</span>
+                    </div>
+                </div>
+
+                <!-- STEP INDICATOR -->
+                <div class="step-indicator">
+                    <div class="step active" id="step1Indicator">
+                        <span><i class="bi bi-person"></i></span>
+                        <p>Credentials</p>
+                    </div>
+                    <div class="step-line"><div class="step-line-fill" id="stepLineFill"></div></div>
+                    <div class="step" id="step2Indicator">
+                        <span><i class="bi bi-shield-check"></i></span>
+                        <p>Verify OTP</p>
+                    </div>
+                </div>
+
+                <!-- ================= STEP 1 ================= -->
+                <div class="form-step active" id="step1">
+                    <h1>Sign In</h1>
+                    <p>Enter your admin credentials to receive a verification code.</p>
+
+                    <form id="credentialsForm" novalidate>
+                        <div class="form-group" id="emailGroup">
+                            <label>Admin Email</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-envelope"></i>
+                                <input type="email" id="adminEmail" placeholder="admin@e-library.com" required>
+                                <i class="bi bi-check-circle-fill valid-icon"></i>
+                            </div>
+                        </div>
+                        <div class="form-group" id="passwordGroup">
+                            <label>Password</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-lock"></i>
+                                <input type="password" id="adminPassword" placeholder="Enter your password" required>
+                                <button type="button" class="toggle-pw" id="togglePw"><i class="bi bi-eye"></i></button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-admin" id="sendOtpBtn">
+                            <span class="btn-text"><i class="bi bi-shield-check"></i> Send Verification Code</span>
+                            <span class="btn-loader"><i class="bi bi-arrow-repeat"></i></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ================= STEP 2 ================= -->
+                <div class="form-step" id="step2">
+                    <h1>Verify Code</h1>
+                    <p>We've sent a 6-digit code to <strong id="otpEmailDisplay">admin@e-library.com</strong>.</p>
+
+                    <form id="otpForm" novalidate>
+                        <div class="otp-inputs">
+                            <input type="text" maxlength="1" class="otp-box" data-index="0" inputmode="numeric" autocomplete="off">
+                            <input type="text" maxlength="1" class="otp-box" data-index="1" inputmode="numeric" autocomplete="off">
+                            <input type="text" maxlength="1" class="otp-box" data-index="2" inputmode="numeric" autocomplete="off">
+                            <input type="text" maxlength="1" class="otp-box" data-index="3" inputmode="numeric" autocomplete="off">
+                            <input type="text" maxlength="1" class="otp-box" data-index="4" inputmode="numeric" autocomplete="off">
+                            <input type="text" maxlength="1" class="otp-box" data-index="5" inputmode="numeric" autocomplete="off">
+                        </div>
+
+                        <div class="otp-timer">
+                            <div class="timer-ring" id="timerRing"></div>
+                            <span>Code expires in <strong id="timerDisplay">02:00</strong></span>
+                        </div>
+
+                        <button type="submit" class="btn-admin" id="verifyOtpBtn">
+                            <span class="btn-text"><i class="bi bi-shield-lock-fill"></i> Verify & Enter Dashboard</span>
+                            <span class="btn-loader"><i class="bi bi-arrow-repeat"></i></span>
+                        </button>
+                    </form>
+
+                    <div class="resend-row">
+                        Didn't receive the code? 
+                        <button type="button" class="link-btn" id="resendBtn">Resend OTP</button>
+                    </div>
+                    <button type="button" class="back-btn" id="backToStep1">
+                        <i class="bi bi-arrow-left"></i> Back to credentials
+                    </button>
+                </div>
+
+                <div class="login-footer">
+                    Regular user? <a href="../auth/signin.html">Sign in here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CINEMATIC SUCCESS OVERLAY ================= -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="shield-animation">
+                <div class="shield-ring ring-1"></div>
+                <div class="shield-ring ring-2"></div>
+                <div class="shield-ring ring-3"></div>
+                <div class="shield-icon">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+            </div>
+            <h2>Access Granted</h2>
+            <p>Welcome to the Admin Control Center</p>
+            <div class="success-loader">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+            <span class="redirect-text">Redirecting to dashboard...</span>
+        </div>
+    </div>
+
+    <!-- DEV TOAST -->
+    <div class="dev-toast" id="devToast">
+        <div class="dev-toast-header">
+            <i class="bi bi-envelope-paper-fill"></i>
+            <span>Simulated Email</span>
+            <button id="closeDevToast"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="dev-toast-body">
+            <p><strong>To:</strong> <span id="devEmail">admin@e-library.com</span></p>
+            <p><strong>Subject:</strong> Your Admin Verification Code</p>
+            <div class="otp-display-box">
+                <span id="devOtpCode">------</span>
+            </div>
+            <p class="dev-note">In production, sent via Nodemailer.</p>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

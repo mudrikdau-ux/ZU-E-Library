@@ -1,0 +1,301 @@
+/* =========================================================
+   E-LIBRARY — GLOBAL THEME SYSTEM
+   Handles dark/light mode colour tokens for all pages
+   ========================================================= */
+
+/* ---------- LIGHT THEME (default) ---------- */
+:root,
+[data-theme="light"] {
+    /* Backgrounds */
+    --bg-body:           #f6f2ea;
+    --bg-surface:        #ffffff;
+    --bg-surface-2:      #efe9df;
+    --bg-elevated:       #ffffff;
+
+    /* Text */
+    --text-main:         #17150f;
+    --text-muted:        #57524a;
+    --text-faint:        #8c8478;
+
+    /* Borders */
+    --glass-border:      rgba(23, 21, 15, 0.1);
+    --glass-border-strong: rgba(23, 21, 15, 0.2);
+
+    /* Brand */
+    --primary-green:     #1f4e3a;
+    --primary-green-hover: #2f6b52;
+    --primary-green-fg:  #ffffff;
+    --primary-fg:        #ffffff;
+    --primary-accent:    #b8873b;
+
+    /* Semantic */
+    --c-danger:          #b23a3a;
+    --c-success:         #2f7a4a;
+    --c-warning:         #b07a1a;
+    --c-info:            #2b5d8c;
+
+    /* Sidebar */
+    --sidebar-bg:        #0f2914;
+    --sidebar-text:      #e8e8e8;
+    --sidebar-active-bg: #4caf50;
+    --sidebar-active-fg: #ffffff;
+    --sidebar-hover-bg:  rgba(255, 255, 255, 0.06);
+
+    /* Shadows */
+    --shadow-sm:         0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md:         0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg:         0 12px 32px rgba(0, 0, 0, 0.12);
+    --shadow-xl:         0 24px 60px rgba(0, 0, 0, 0.18);
+
+    /* Special overlays */
+    --overlay-bg:        rgba(0, 0, 0, 0.5);
+    --header-bg:         rgba(246, 242, 234, 0.85);
+    --header-border:     #e2dccf;
+
+    /* Reading page (light = cream paper) */
+    --page-bg:           #fdfbf7;
+    --page-text:         #333333;
+
+    /* Form/Input */
+    --input-bg:          #ffffff;
+    --input-border:      #e2dccf;
+    --input-focus:       #1f4e3a;
+
+    /* Hover state for cards */
+    --card-hover-border: rgba(31, 78, 58, 0.3);
+    --card-hover-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- DARK THEME ---------- */
+[data-theme="dark"] {
+    /* Backgrounds */
+    --bg-body:           #08120a;
+    --bg-surface:        #112416;
+    --bg-surface-2:      #1a2d25;
+    --bg-elevated:       #0d1f12;
+
+    /* Text */
+    --text-main:         #ffffff;
+    --text-muted:        #a0aab0;
+    --text-faint:        #6b7570;
+
+    /* Borders */
+    --glass-border:      rgba(255, 255, 255, 0.1);
+    --glass-border-strong: rgba(255, 255, 255, 0.2);
+
+    /* Brand */
+    --primary-green:     #4caf50;
+    --primary-green-hover: #66bb6a;
+    --primary-green-fg:  #ffffff;
+    --primary-fg:        #ffffff;
+    --primary-accent:    #fbc02d;
+
+    /* Semantic */
+    --c-danger:          #e53935;
+    --c-success:         #4caf50;
+    --c-warning:         #ff9800;
+    --c-info:            #2196f3;
+
+    /* Sidebar */
+    --sidebar-bg:        #0a1c0e;
+    --sidebar-text:      #e0e0e0;
+    --sidebar-active-bg: #4caf50;
+    --sidebar-active-fg: #ffffff;
+    --sidebar-hover-bg:  rgba(255, 255, 255, 0.05);
+
+    /* Shadows */
+    --shadow-sm:         0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md:         0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg:         0 12px 32px rgba(0, 0, 0, 0.5);
+    --shadow-xl:         0 24px 60px rgba(0, 0, 0, 0.6);
+
+    /* Special overlays */
+    --overlay-bg:        rgba(0, 0, 0, 0.75);
+    --header-bg:         rgba(8, 18, 10, 0.85);
+    --header-border:     #1a2d25;
+
+    /* Reading page (dark = warm paper, still readable) */
+    --page-bg:           #fdfbf7;
+    --page-text:         #333333;
+
+    /* Form/Input */
+    --input-bg:          #112416;
+    --input-border:      rgba(255, 255, 255, 0.1);
+    --input-focus:       #4caf50;
+
+    /* Hover state for cards */
+    --card-hover-border: rgba(76, 175, 80, 0.4);
+    --card-hover-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================================
+   SMOOTH THEME TRANSITION
+   ========================================================= */
+*,
+*::before,
+*::after {
+    transition-property: background-color, color, border-color, box-shadow;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Disable transitions during initial load to avoid flash */
+html.no-transition *,
+html.no-transition *::before,
+html.no-transition *::after {
+    transition: none !important;
+}
+
+/* =========================================================
+   ANIMATED THEME TOGGLE SWITCH
+   Use: <label class="theme-switch">...</label>
+   ========================================================= */
+.theme-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 58px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    padding: 0;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.theme-switch:hover {
+    border-color: var(--primary-green);
+}
+
+.theme-switch__thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.3s ease;
+    color: var(--text-main);
+}
+
+.theme-switch__thumb svg {
+    width: 13px;
+    height: 13px;
+    position: absolute;
+    transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-switch__thumb .icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    color: #f59e0b;
+}
+
+.theme-switch__thumb .icon-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+    color: #cbd5e1;
+}
+
+/* Dark mode state */
+[data-theme="dark"] .theme-switch {
+    background: rgba(76, 175, 80, 0.2);
+    border-color: rgba(76, 175, 80, 0.4);
+}
+
+[data-theme="dark"] .theme-switch__thumb {
+    transform: translateX(28px);
+    background: var(--primary-green);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .theme-switch__thumb .icon-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+[data-theme="dark"] .theme-switch__thumb .icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    color: #ffffff;
+}
+
+/* =========================================================
+   OPTIONAL: OLD-STYLE SWITCH (checkbox-based)
+   Kept for backward compatibility with existing pages
+   ========================================================= */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #444;
+    transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border-radius: 24px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+input:checked + .slider {
+    background-color: var(--primary-green);
+}
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* =========================================================
+   THEME FLASH PREVENT
+   Apply .no-transition to <html> during initial render
+   ========================================================= */
+html.no-transition body {
+    transition: none !important;
+}
+
+/* =========================================================
+   BODY THEME BASE
+   ========================================================= */
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    transition: background-color 280ms cubic-bezier(0.22, 0.61, 0.36, 1),
+                color 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* =========================================================
+   UTILITY CLASSES
+   ========================================================= */
+.theme-transition * {
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease !important;
+}

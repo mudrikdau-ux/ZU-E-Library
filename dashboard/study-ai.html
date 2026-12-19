@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study with AI | E-Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="study-ai.css">
+    <style>
+        body.dashboard-body { margin: 0; padding: 0; background: var(--bg-body); height: 100vh; overflow: hidden; display: block; }
+        @media (min-width: 901px) {
+            .sidebar { position: fixed !important; top: 0; left: 0; width: 260px; height: 100vh; z-index: 1000; display: flex; transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; }
+            .main-content { margin-left: 260px; width: calc(100% - 260px); height: 100vh; display: flex; flex-direction: column; transition: margin-left 0.3s cubic-bezier(0.25, 1, 0.5, 1), width 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; }
+            body.sidebar-collapsed .sidebar { width: 80px; }
+            body.sidebar-collapsed .main-content { margin-left: 80px; width: calc(100% - 80px); }
+            body.sidebar-collapsed .brand-text, body.sidebar-collapsed .nav-label, body.sidebar-collapsed .sidebar-nav a span:not(.badge-new), body.sidebar-collapsed .theme-toggle i { display: none !important; }
+            body.sidebar-collapsed .sidebar-header { justify-content: center; padding: 0; }
+            body.sidebar-collapsed .sidebar-nav a { justify-content: center; padding: 12px 0; }
+            body.sidebar-collapsed .sidebar-footer { padding: 20px 0; justify-content: center; }
+            body.sidebar-collapsed .sidebar-toggle i { transform: rotate(180deg); }
+        }
+        @media (max-width: 900px) {
+            .sidebar { position: fixed; top: 0; left: 0; width: 280px; height: 100vh; z-index: 9999; transform: translateX(-100%); display: flex; transition: transform 0.3s ease; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; height: 100vh; display: flex; flex-direction: column; }
+            .hamburger { display: block !important; }
+            .advanced-header-search { display: none; }
+            .real-clock { display: none; }
+            .sidebar-nav a span { display: inline-block !important; white-space: nowrap; }
+            .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9998; display: none; }
+            .sidebar-overlay.active { display: block; }
+            .sidebar-toggle { display: none !important; }
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar" id="sidebar">
+        <button class="sidebar-toggle" id="sidebarToggle" title="Toggle Sidebar (Ctrl+Shift+S)">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="sidebar-header">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <div class="brand-text">
+                    <span class="brand-title">E-Library</span>
+                    <span class="brand-sub">Read • Learn • Grow</span>
+                </div>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="bi bi-house-door"></i> <span>Home</span></a>
+            <a href="workspace.html"><i class="bi bi-layout-text-window-reverse"></i> <span>Reading Workspace</span> <span class="badge-new">New</span></a>
+            <a href="explore-books.html"><i class="bi bi-compass"></i> <span>Explore Books</span></a>
+            <a href="categories.html"><i class="bi bi-grid"></i> <span>Categories</span></a>
+            <div class="nav-divider"></div>
+            <span class="nav-label">My Library</span>
+            <a href="my-books.html"><i class="bi bi-journal-bookmark"></i> <span>My Books</span></a>
+            <a href="favourites.html"><i class="bi bi-heart"></i> <span>Favourites</span></a>
+            <a href="study-ai.html" class="active"><i class="bi bi-robot"></i> <span>Study with AI</span></a>
+            <a href="reading-goals.html"><i class="bi bi-bullseye"></i> <span>Reading Goals</span></a>
+            <a href="reading-reports.html"><i class="bi bi-bar-chart"></i> <span>Reading Reports</span></a>
+            <a href="notifications.html"><i class="bi bi-bell"></i> <span>Notifications</span> <span class="badge-dot">3</span></a>
+            <div class="nav-divider"></div>
+            <a href="settings.html"><i class="bi bi-gear"></i> <span>Settings</span></a>
+            <a href="sign-out.html" class="logout-link"><i class="bi bi-box-arrow-right"></i> <span data-i18n="nav.signout">Sign Out</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <i class="bi bi-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content" id="mainContent">
+        <header class="top-header">
+            <button class="hamburger" id="hamburger"><i class="bi bi-list"></i></button>
+            <div class="advanced-header-search">
+                <div class="search-input-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search books, authors, or topics...">
+                </div>
+                <div class="search-filters">
+                    <select><option>All Categories</option></select>
+                    <select><option>All Formats</option></select>
+                </div>
+                <button class="btn-search"><i class="bi bi-arrow-right"></i></button>
+            </div>
+            <div class="header-actions">
+                <div class="real-clock" id="realClock">
+                    <div class="clock-time" id="clockTime">00:00:00</div>
+                    <div class="clock-date" id="clockDate">Loading...</div>
+                </div>
+                <button class="icon-btn notification-btn"><i class="bi bi-bell"></i><span class="badge">3</span></button>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="User">
+                    <div class="user-info"><h4>John Doe</h4><span>Premium Member</span></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="ai-workspace">
+            
+            <!-- Left: Document Selector -->
+            <div class="ai-sidebar fade-up">
+                <div class="ai-sidebar-header">
+                    <h3>Study Materials</h3>
+                    <p>Select a book or upload your own file.</p>
+                </div>
+                
+                <div class="doc-list" id="docList">
+                    <!-- Populated by JS from localStorage -->
+                </div>
+
+                <!-- Hidden file input -->
+                <input type="file" id="fileInput" accept=".pdf,.epub,.txt,.doc,.docx" style="display: none;">
+
+                <div class="upload-area" id="uploadArea">
+                    <i class="bi bi-cloud-arrow-up"></i>
+                    <p>Or upload your own PDF</p>
+                    <button class="btn btn-outline" id="browseBtn" type="button">Browse Files</button>
+                </div>
+            </div>
+
+            <!-- Right: Chat Interface -->
+            <div class="ai-chat-container fade-up delay-1">
+                <div class="ai-chat-header">
+                    <div class="ai-status">
+                        <div class="ai-avatar">
+                            <div class="pulse-ring"></div>
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <div>
+                            <h3>E-Library Assistant</h3>
+                            <p><span class="online-dot"></span> Online · <span id="currentBookStatus">Reading: Atomic Habits</span></p>
+                        </div>
+                    </div>
+                    <button id="clearChat" type="button"><i class="bi bi-trash"></i> <span>Clear Chat</span></button>
+                </div>
+
+                <div class="ai-chat-body" id="chatBody"></div>
+
+                <div class="quick-actions" id="quickActions">
+                    <button class="chip" data-action="summarize">Summarize Chapter 3</button>
+                    <button class="chip" data-action="quiz">Generate a Quiz</button>
+                    <button class="chip" data-action="explain">Explain "Habit Stacking"</button>
+                </div>
+
+                <div class="ai-input-area">
+                    <input type="text" id="chatInput" placeholder="Ask me anything about the book..." autocomplete="off">
+                    <button class="btn-send" id="sendBtn"><i class="bi bi-send-fill"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="study-ai.js"></script>
+</body>
+</html>

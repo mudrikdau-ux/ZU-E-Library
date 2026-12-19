@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Services | Zanzibar University E-Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/services.css">
+
+      <!-- E-Library AI Assistant styles -->
+    <link rel="stylesheet" href="assets/css/chatbot.css">
+
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header scrolled">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <div class="brand-text">
+                    <span class="brand-title" data-i18n="brand.university">Zanzibar University</span>
+                    <span class="brand-sub" data-i18n="brand.library">E-Library</span>
+                </div>
+            </a>
+            <div class="header-actions">
+                <button class="lang-btn" id="langToggle" title="Switch language">
+                    <i class="bi bi-globe"></i> <span>EN</span>
+                </button>
+                <a href="auth/signin.html" class="btn btn-outline" data-i18n="nav.signIn">Sign In</a>
+                <a href="auth/signup.html" class="btn btn-primary" data-i18n="nav.signUp">Sign Up</a>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIDEBAR MENU -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <span class="brand-title" data-i18n="brand.short">ZU E-Library</span>
+            </a>
+            <button class="close-btn" id="closeMenu" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="bi bi-house"></i> <span data-i18n="nav.home">Home</span></a>
+            <a href="about.html"><i class="bi bi-info-circle"></i> <span data-i18n="nav.about">About Library</span></a>
+            <a href="explore.html"><i class="bi bi-journal-bookmark"></i> <span data-i18n="nav.explore">Explore Books</span></a>
+            <a href="categories.html"><i class="bi bi-grid"></i> <span data-i18n="nav.categories">Categories</span></a>
+            <a href="services.html" class="active"><i class="bi bi-calendar-event"></i> <span data-i18n="nav.services">Library Services</span></a>
+            <a href="ai.html"><i class="bi bi-robot"></i> <span data-i18n="nav.ai">Study with AI</span> <span class="badge-new" data-i18n="nav.new">New</span></a>
+            <a href="contact.html"><i class="bi bi-envelope"></i> <span data-i18n="nav.contact">Contact Us</span></a>
+            <div class="nav-divider"></div>
+            <a href="auth/signin.html"><i class="bi bi-box-arrow-in-right"></i> <span data-i18n="nav.signIn">Sign In</span></a>
+            <a href="auth/signup.html"><i class="bi bi-person-plus"></i> <span data-i18n="nav.createAccount">Create Account</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <i class="bi bi-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO -->
+        <section class="services-hero">
+            <div class="container text-center reveal">
+                <span class="hero-subtitle" data-i18n="services.subtitle">What We Offer</span>
+                <h1 class="hero-title">
+                    <span data-i18n="services.title">Zanzibar University</span><br>
+                    <span data-i18n="services.titleSpan">Library Services</span>
+                </h1>
+                <p class="hero-description" data-i18n="services.desc">Everything the ZU Library offers to students, staff, and researchers — from digital lending and e-resources to research support, user training, and the Save the Children Resource Centre.</p>
+            </div>
+        </section>
+
+        <!-- QUICK SERVICE CARDS -->
+        <section class="services-grid-section">
+            <div class="container">
+                <div class="services-grid">
+
+                    <div class="service-card reveal">
+                        <div class="icon-box"><i class="bi bi-cloud-arrow-down"></i></div>
+                        <h3 data-i18n="services.digitalLending">Digital Lending</h3>
+                        <p data-i18n="services.digitalLendingDesc">Access 1,500+ eBooks instantly — available 24/7 from anywhere in Zanzibar or beyond.</p>
+                        <a href="#digital-lending" class="service-link">
+                            <span data-i18n="services.learnMore">Learn More</span> <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="service-card reveal">
+                        <div class="icon-box"><i class="bi bi-journal-text"></i></div>
+                        <h3 data-i18n="services.researchSupport">Research Support</h3>
+                        <p data-i18n="services.researchSupportDesc">Access peer-reviewed journals, theses, and ZU's research repository for your projects.</p>
+                        <a href="#research" class="service-link">
+                            <span data-i18n="services.learnMore">Learn More</span> <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="service-card reveal">
+                        <div class="icon-box"><i class="bi bi-people"></i></div>
+                        <h3 data-i18n="services.userTraining">User Training</h3>
+                        <p data-i18n="services.userTrainingDesc">Information literacy sessions, first-year orientation, and research-skills workshops.</p>
+                        <a href="#study-groups" class="service-link">
+                            <span data-i18n="services.learnMore">Learn More</span> <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="service-card reveal">
+                        <div class="icon-box"><i class="bi bi-headset"></i></div>
+                        <h3 data-i18n="services.readingSpaces">Reading Spaces</h3>
+                        <p data-i18n="services.readingSpacesDesc">200-seat reading hall, wireless internet, and specialised collections for research.</p>
+                        <a href="#audiobooks" class="service-link">
+                            <span data-i18n="services.learnMore">Learn More</span> <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DETAILED SERVICES -->
+        <section class="detailed-services">
+            <div class="container">
+
+                <!-- 1. Digital Lending -->
+                <div class="detail-row reveal" id="digital-lending">
+                    <div class="detail-image">
+                        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80" alt="Digital Lending">
+                    </div>
+                    <div class="detail-text">
+                        <div class="tag" data-i18n="services.tagInstant">Instant Access</div>
+                        <h2 data-i18n="services.detailDigitalTitle">Digital Lending &amp; eBooks</h2>
+                        <p data-i18n="services.detailDigitalText">The Zanzibar University E-Library provides free access to a growing collection of 1,500+ relevant eBooks covering every course offered by the University. Once you sign in, you can read on any device — phone, tablet, or computer — at any time of day.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailDigitalF1">1,500+ eBooks across all ZU faculties</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailDigitalF2">Read online, anytime, anywhere — 24/7</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailDigitalF3">Online Public Access Catalog (OPAC) for all traditional &amp; electronic resources</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailDigitalF4">Adjustable font size, line-height, and reading themes</span></li>
+                        </ul>
+                        <a href="explore.html" class="detail-cta">
+                            <span data-i18n="services.detailDigitalCta">Browse the eBook collection</span> <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Research Support -->
+                <div class="detail-row reverse reveal" id="research">
+                    <div class="detail-image">
+                        <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=800&q=80" alt="Research Support">
+                    </div>
+                    <div class="detail-text">
+                        <div class="tag" data-i18n="services.tagAcademic">Academic Excellence</div>
+                        <h2 data-i18n="services.detailResearchTitle">Research Support &amp; E-Resources</h2>
+                        <p data-i18n="services.detailResearchText">Writing a thesis, dissertation, or journal article? The ZU Library subscribes to full-text e-journals and provides workstations with internet access and wireless connectivity for students and staff. Our research repository preserves the unpublished research papers, dissertations, and intellectual output of ZU staff and students.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailResearchF1">Full-text e-journals for students &amp; staff</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailResearchF2">Internet workstations &amp; wireless access</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailResearchF3">ZU Research Repository (theses, dissertations, papers)</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailResearchF4">Reference &amp; Special Collection on the ground floor</span></li>
+                        </ul>
+                        <a href="explore.html?category=Research" class="detail-cta">
+                            <span data-i18n="services.detailResearchCta">Explore research resources</span> <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. User Training & Study Groups -->
+                <div class="detail-row reveal" id="study-groups">
+                    <div class="detail-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="User Training">
+                    </div>
+                    <div class="detail-text">
+                        <div class="tag" data-i18n="services.tagLearning">Learning &amp; Community</div>
+                        <h2 data-i18n="services.detailTrainingTitle">User Training &amp; Study Support</h2>
+                        <p data-i18n="services.detailTrainingText">The ZU Library provides information literacy training throughout each semester and formal orientation for first-year students. Join virtual study groups, learn how to use the OPAC and e-resources, and get guidance on academic writing and referencing.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailTrainingF1">Information literacy training every semester</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailTrainingF2">First-year orientation for new students</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailTrainingF3">How to use OPAC and e-journals</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailTrainingF4">Study rooms and collaborative spaces</span></li>
+                        </ul>
+                        <a href="ai.html" class="detail-cta">
+                            <span data-i18n="services.detailTrainingCta">Study with AI Assistant</span> <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Reading Spaces & Special Collections -->
+                <div class="detail-row reverse reveal" id="audiobooks">
+                    <div class="detail-image">
+                        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80" alt="Reading Spaces">
+                    </div>
+                    <div class="detail-text">
+                        <div class="tag" data-i18n="services.tagPhysical">Physical &amp; Digital</div>
+                        <h2 data-i18n="services.detailSpacesTitle">Reading Spaces &amp; Special Collections</h2>
+                        <p data-i18n="services.detailSpacesText">The ZU Library offers a 200-seat reading hall with wireless internet, plus lending services (up to two books at a time for one week for registered students and staff). Our collections include printed volumes, journals, past examination papers, law reports, local newspapers, and the Save the Children Resource Centre.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailSpacesF1">200-seat reading hall with Wi-Fi</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailSpacesF2">Lending: up to 2 books, 1 week</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailSpacesF3">Save the Children Resource Centre (child rights &amp; protection)</span></li>
+                            <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="services.detailSpacesF4">Past exam papers, law reports, local newspapers</span></li>
+                        </ul>
+                        <div class="hours-chip">
+                            <i class="bi bi-clock"></i>
+                            <span data-i18n="services.svcHoursText">Mon–Fri: 8:30–22:00 · Sat–Sun: 8:30–12:30</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-header text-center reveal">
+                    <h2 data-i18n="services.howTitle">How It Works</h2>
+                    <p data-i18n="services.howSubtitle">Start your Zanzibar University E-Library journey in three simple steps.</p>
+                </div>
+
+                <div class="steps-container">
+                    <a href="auth/signup.html" class="step reveal step-link" aria-label="Create an account">
+                        <div class="step-number">1</div>
+                        <div class="step-icon"><i class="bi bi-person-plus"></i></div>
+                        <h4 data-i18n="services.step1">Create an Account</h4>
+                        <p data-i18n="services.step1Desc">Sign up for free with your ZU student or staff details in less than a minute.</p>
+                        <span class="step-cta"><span data-i18n="services.step1Cta">Sign up now</span> <i class="bi bi-arrow-right"></i></span>
+                    </a>
+
+                    <div class="step-connector"></div>
+
+                    <a href="explore.html" class="step reveal step-link" aria-label="Find your book">
+                        <div class="step-number">2</div>
+                        <div class="step-icon"><i class="bi bi-search"></i></div>
+                        <h4 data-i18n="services.step2">Find Your Book</h4>
+                        <p data-i18n="services.step2Desc">Search our catalogue by title, author, ISBN, or category — or browse by ZU faculty.</p>
+                        <span class="step-cta"><span data-i18n="services.step2Cta">Explore books</span> <i class="bi bi-arrow-right"></i></span>
+                    </a>
+
+                    <div class="step-connector"></div>
+
+                    <a href="workspace.html" class="step reveal step-link" aria-label="Start reading">
+                        <div class="step-number">3</div>
+                        <div class="step-icon"><i class="bi bi-book-half"></i></div>
+                        <h4 data-i18n="services.step3">Start Reading</h4>
+                        <p data-i18n="services.step3Desc">Open the book and read instantly in your browser — on any device, any time.</p>
+                        <span class="step-cta"><span data-i18n="services.step3Cta">Open reader</span> <i class="bi bi-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section reveal">
+            <div class="container cta-box">
+                <h2 data-i18n="services.ctaTitle">Ready to Access ZU E-Library?</h2>
+                <p data-i18n="services.ctaDesc">Join thousands of Zanzibar University students and staff who are already reading, researching, and learning with the digital library.</p>
+                <div class="cta-buttons">
+                    <a href="auth/signup.html" class="btn btn-primary btn-lg" data-i18n="services.ctaCreate">Create Free Account</a>
+                    <a href="explore.html" class="btn btn-outline btn-lg" data-i18n="services.ctaBrowse">Browse Catalogue</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <i class="bi bi-book-half"></i>
+                    <span class="brand-title" data-i18n="brand.short">ZU E-Library</span>
+                </a>
+                <p data-i18n="footer.about">Zanzibar University Digital Library — Chemchemi ya Maarifa. Empowering students and researchers with open access to knowledge.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                <a href="index.html" data-i18n="nav.home">Home</a>
+                <a href="about.html" data-i18n="nav.about">About Library</a>
+                <a href="explore.html" data-i18n="nav.explore">Explore Books</a>
+                <a href="categories.html" data-i18n="nav.categories">Categories</a>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.support">Support</h4>
+                <a href="contact.html" data-i18n="nav.contact">Contact Us</a>
+                <a href="#" data-i18n="footer.helpCenter">Help Center</a>
+                <a href="#" data-i18n="footer.terms">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer.copyright">&copy; 2024 Zanzibar University E-Library. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script order: main → i18n → page-specific → loader -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script src="assets/js/loader.js"></script>
+
+    <!-- E-Library AI Assistant scripts -->
+    <script src="assets/js/chatbot-language.js"></script>
+    <script src="assets/js/chatbot-knowledge.js"></script>
+    <script src="assets/js/chatbot.js"></script>
+    
+</body>
+</html>

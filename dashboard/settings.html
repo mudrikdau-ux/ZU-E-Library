@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | E-Library Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="settings.css">
+    <style>
+        body.dashboard-body { margin: 0; padding: 0; background: var(--bg-body); height: 100vh; overflow: hidden; display: block; }
+        @media (min-width: 901px) {
+            .sidebar { position: fixed !important; top: 0; left: 0; width: 260px; height: 100vh; z-index: 1000; display: flex; transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; }
+            .main-content { margin-left: 260px; width: calc(100% - 260px); height: 100vh; display: flex; flex-direction: column; transition: margin-left 0.3s cubic-bezier(0.25, 1, 0.5, 1), width 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important; }
+            body.sidebar-collapsed .sidebar { width: 80px; }
+            body.sidebar-collapsed .main-content { margin-left: 80px; width: calc(100% - 80px); }
+            body.sidebar-collapsed .brand-text, body.sidebar-collapsed .nav-label, body.sidebar-collapsed .sidebar-nav a span:not(.badge-new), body.sidebar-collapsed .theme-toggle i { display: none !important; }
+            body.sidebar-collapsed .sidebar-header { justify-content: center; padding: 0; }
+            body.sidebar-collapsed .sidebar-nav a { justify-content: center; padding: 12px 0; }
+            body.sidebar-collapsed .sidebar-footer { padding: 20px 0; justify-content: center; }
+            body.sidebar-collapsed .sidebar-toggle i { transform: rotate(180deg); }
+        }
+        @media (max-width: 900px) {
+            .sidebar { position: fixed; top: 0; left: 0; width: 280px; height: 100vh; z-index: 9999; transform: translateX(-100%); display: flex; transition: transform 0.3s ease; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; height: 100vh; display: flex; flex-direction: column; }
+            .hamburger { display: block !important; }
+            .advanced-header-search { display: none; }
+            .real-clock { display: none; }
+            .sidebar-nav a span { display: inline-block !important; white-space: nowrap; }
+            .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9998; display: none; }
+            .sidebar-overlay.active { display: block; }
+            .sidebar-toggle { display: none !important; }
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+
+    <aside class="sidebar" id="sidebar">
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="sidebar-header">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <div class="brand-text">
+                    <span class="brand-title">E-Library</span>
+                    <span class="brand-sub">Read • Learn • Grow</span>
+                </div>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="bi bi-house-door"></i> <span data-i18n="nav.home">Home</span></a>
+            <a href="workspace.html"><i class="bi bi-layout-text-window-reverse"></i> <span data-i18n="nav.workspace">Reading Workspace</span> <span class="badge-new" data-i18n="nav.new">New</span></a>
+            <a href="explore-books.html"><i class="bi bi-compass"></i> <span data-i18n="nav.explore">Explore Books</span></a>
+            <a href="categories.html"><i class="bi bi-grid"></i> <span data-i18n="nav.categories">Categories</span></a>
+            <div class="nav-divider"></div>
+            <span class="nav-label" data-i18n="nav.myLibrary">My Library</span>
+            <a href="my-books.html"><i class="bi bi-journal-bookmark"></i> <span data-i18n="nav.myBooks">My Books</span></a>
+            <a href="favourites.html"><i class="bi bi-heart"></i> <span data-i18n="nav.favourites">Favourites</span></a>
+            <a href="study-ai.html"><i class="bi bi-robot"></i> <span data-i18n="nav.studyAI">Study with AI</span></a>
+            <a href="reading-goals.html"><i class="bi bi-bullseye"></i> <span data-i18n="nav.goals">Reading Goals</span></a>
+            <a href="reading-reports.html"><i class="bi bi-bar-chart"></i> <span data-i18n="nav.reports">Reading Reports</span></a>
+            <a href="notifications.html"><i class="bi bi-bell"></i> <span data-i18n="nav.notifications">Notifications</span> <span class="badge-dot">3</span></a>
+            <div class="nav-divider"></div>
+            <a href="settings.html" class="active"><i class="bi bi-gear"></i> <span data-i18n="nav.settings">Settings</span></a>
+           <a href="sign-out.html" class="logout-link"><i class="bi bi-box-arrow-right"></i> <span data-i18n="nav.signout">Sign Out</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <i class="bi bi-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content" id="mainContent">
+        <header class="top-header">
+            <button class="hamburger" id="hamburger"><i class="bi bi-list"></i></button>
+            <div class="advanced-header-search">
+                <div class="search-input-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search books, authors, or topics...">
+                </div>
+                <div class="search-filters">
+                    <select><option>All Categories</option></select>
+                    <select><option>All Formats</option></select>
+                </div>
+                <button class="btn-search"><i class="bi bi-arrow-right"></i></button>
+            </div>
+            <div class="header-actions">
+                <div class="real-clock" id="realClock">
+                    <div class="clock-time" id="clockTime">00:00:00</div>
+                    <div class="clock-date" id="clockDate">Loading...</div>
+                </div>
+                <button class="icon-btn notification-btn">
+                    <i class="bi bi-bell"></i><span class="badge" id="headerBadge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img id="headerAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="User">
+                    <div class="user-info">
+                        <h4 id="headerName">Mudrik Dau</h4>
+                        <span>Student</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-scroll">
+            <div class="settings-header fade-up">
+                <h1 data-i18n="settings.title">Settings</h1>
+                <p data-i18n="settings.subtitle">Manage your account preferences and security.</p>
+            </div>
+
+            <div class="settings-layout">
+                <div class="settings-nav fade-up delay-1">
+                    <button class="s-nav-btn active" data-panel="profile">
+                        <i class="bi bi-person"></i> <span data-i18n="settings.profile">Profile</span>
+                    </button>
+                    <button class="s-nav-btn" data-panel="security">
+                        <i class="bi bi-shield-lock"></i> <span data-i18n="settings.security">Security</span>
+                    </button>
+                    <button class="s-nav-btn" data-panel="appearance">
+                        <i class="bi bi-palette"></i> <span data-i18n="settings.appearance">Appearance</span>
+                    </button>
+                    <button class="s-nav-btn" data-panel="language">
+                        <i class="bi bi-translate"></i> <span data-i18n="settings.language">Language</span>
+                    </button>
+                    <button class="s-nav-btn" data-panel="notifications">
+                        <i class="bi bi-bell"></i> <span data-i18n="settings.notifications">Notifications</span>
+                    </button>
+                    <button class="s-nav-btn" data-panel="privacy">
+                        <i class="bi bi-eye-slash"></i> <span data-i18n="settings.privacy">Privacy</span>
+                    </button>
+                </div>
+
+                <div class="settings-content fade-up delay-2">
+                    
+                    <!-- ================= PANEL 1: PROFILE ================= -->
+                    <div class="settings-panel active" id="panel-profile">
+                        <div class="panel-header">
+                            <h2>Profile Information</h2>
+                            <p>Update your personal details and avatar.</p>
+                        </div>
+                        
+                        <div class="avatar-section">
+                            <div class="avatar-wrapper">
+                                <img id="avatarPreview" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="avatar-preview">
+                                <button type="button" class="avatar-edit-btn" id="avatarEditBtn" title="Change avatar">
+                                    <i class="bi bi-camera-fill"></i>
+                                </button>
+                            </div>
+                            <div class="avatar-actions">
+                                <div class="avatar-btn-row">
+                                    <button type="button" class="btn btn-outline btn-sm" id="uploadAvatarBtn">
+                                        <i class="bi bi-upload"></i> Upload Photo
+                                    </button>
+                                    <button type="button" class="btn btn-outline btn-sm" id="cameraAvatarBtn">
+                                        <i class="bi bi-camera"></i> Take Photo
+                                    </button>
+                                </div>
+                                <p class="avatar-hint">JPG, PNG or GIF. Max 2MB. Or pick from our icon avatars:</p>
+                                <div class="avatar-presets" id="avatarPresets">
+                                    <!-- Injected by JS: 8 preset icon avatars -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
+                        <input type="file" id="avatarCameraInput" accept="image/*" capture="user" style="display: none;">
+
+                        <form class="settings-form" id="profileForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="profileName" value="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Username</label>
+                                    <input type="text" id="profileUsername" value="johndoe" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="profileEmail" value="johndoe@example.com" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="saveProfileBtn">
+                                    <i class="bi bi-check-lg"></i> Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- ================= PANEL 2: SECURITY ================= -->
+                    <div class="settings-panel" id="panel-security">
+                        <div class="panel-header">
+                            <h2>Account Security</h2>
+                            <p>Manage your password and account access.</p>
+                        </div>
+                        
+                        <form class="settings-form" id="passwordForm">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" id="currentPassword" placeholder="Enter current password">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>New Password</label>
+                                    <input type="password" id="newPassword" placeholder="Enter new password">
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" placeholder="Repeat new password">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="updatePasswordBtn">
+                                    <i class="bi bi-shield-check"></i> Update Password
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="divider"></div>
+
+                        <div class="session-info">
+                            <h3>Active Sessions</h3>
+                            <div class="session-item">
+                                <i class="bi bi-laptop"></i>
+                                <div>
+                                    <h4>This Device — Chrome on Windows</h4>
+                                    <p>Currently active · Dar es Salaam, TZ</p>
+                                </div>
+                            </div>
+                            <div class="session-item">
+                                <i class="bi bi-phone"></i>
+                                <div>
+                                    <h4>Mobile App — iPhone</h4>
+                                    <p>Last active 2 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================= PANEL 3: APPEARANCE ================= -->
+                    <div class="settings-panel" id="panel-appearance">
+                        <div class="panel-header">
+                            <h2>Appearance</h2>
+                            <p>Customize how E-Library looks on your screen.</p>
+                        </div>
+                        
+                        <div class="appearance-options">
+                            <div class="theme-option" data-theme="dark">
+                                <div class="theme-preview theme-dark"></div>
+                                <span>Dark Mode</span>
+                                <i class="bi bi-check-circle-fill check-icon"></i>
+                            </div>
+                            <div class="theme-option" data-theme="light">
+                                <div class="theme-preview theme-light"></div>
+                                <span>Light Mode</span>
+                                <i class="bi bi-check-circle-fill check-icon" style="display:none;"></i>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="form-group">
+                            <label>Font Size</label>
+                            <select id="fontSizeSelect">
+                                <option value="small">Small (14px)</option>
+                                <option value="medium" selected>Medium (16px) — Default</option>
+                                <option value="large">Large (18px)</option>
+                                <option value="xlarge">Extra Large (20px)</option>
+                            </select>
+                            <p class="setting-hint">This affects the dashboard text size across all pages.</p>
+                        </div>
+                    </div>
+
+                    <!-- ================= PANEL 4: LANGUAGE ================= -->
+                    <div class="settings-panel" id="panel-language">
+                        <div class="panel-header">
+                            <h2>Language</h2>
+                            <p>Choose your preferred interface language.</p>
+                        </div>
+
+                        <div class="language-options">
+                            <div class="language-option active" data-lang="en">
+                                <div class="lang-flag">🇬🇧</div>
+                                <div class="lang-info">
+                                    <h4>English</h4>
+                                    <p>English (United Kingdom)</p>
+                                </div>
+                                <i class="bi bi-check-circle-fill lang-check"></i>
+                            </div>
+                            <div class="language-option" data-lang="sw">
+                                <div class="lang-flag">🇹🇿</div>
+                                <div class="lang-info">
+                                    <h4>Kiswahili</h4>
+                                    <p>Swahili (Tanzania)</p>
+                                </div>
+                                <i class="bi bi-check-circle-fill lang-check" style="display:none;"></i>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="form-group">
+                            <label>Date Format</label>
+                            <select id="dateFormatSelect">
+                                <option value="mdy">MM/DD/YYYY (US)</option>
+                                <option value="dmy" selected>DD/MM/YYYY (UK)</option>
+                                <option value="ymd">YYYY-MM-DD (ISO)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- ================= PANEL 5: NOTIFICATIONS ================= -->
+                    <div class="settings-panel" id="panel-notifications">
+                        <div class="panel-header">
+                            <h2>Notifications</h2>
+                            <p>Choose what you want to be notified about.</p>
+                        </div>
+                        
+                        <div class="toggle-list">
+                            <div class="toggle-item">
+                                <div><h4>Email Notifications</h4><p>Receive updates about borrowed books and due dates.</p></div>
+                                <label class="switch"><input type="checkbox" checked data-setting="emailNotifications"><span class="slider round"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <div><h4>Reading Reminders</h4><p>Get notified about your daily reading goals.</p></div>
+                                <label class="switch"><input type="checkbox" checked data-setting="readingReminders"><span class="slider round"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <div><h4>New Arrivals</h4><p>Be the first to know when new books are added.</p></div>
+                                <label class="switch"><input type="checkbox" data-setting="newArrivals"><span class="slider round"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <div><h4>Library Announcements</h4><p>Important updates from the library admin.</p></div>
+                                <label class="switch"><input type="checkbox" checked data-setting="announcements"><span class="slider round"></span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ================= PANEL 6: PRIVACY ================= -->
+                    <div class="settings-panel" id="panel-privacy">
+                        <div class="panel-header">
+                            <h2>Privacy</h2>
+                            <p>Control who can see your profile and activity.</p>
+                        </div>
+                        
+                        <div class="toggle-list">
+                            <div class="toggle-item">
+                                <div><h4>Public Profile</h4><p>Allow others to see your reading list and stats.</p></div>
+                                <label class="switch"><input type="checkbox" checked data-setting="publicProfile"><span class="slider round"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <div><h4>Show Reading Activity</h4><p>Display recent books you've read to the public.</p></div>
+                                <label class="switch"><input type="checkbox" data-setting="readingActivity"><span class="slider round"></span></label>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="danger-zone">
+                            <h4>Danger Zone</h4>
+                            <p>Once you delete your account, there is no going back.</p>
+                            <button class="btn btn-danger" id="deleteAccountBtn">
+                                <i class="bi bi-exclamation-triangle"></i> Delete Account
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="settings.js"></script>
+</body>
+</html>

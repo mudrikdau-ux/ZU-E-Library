@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Zanzibar University E-Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="auth.css">
+
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        <!-- LEFT: Visual banner -->
+        <div class="auth-visual">
+            <div class="auth-visual-top">
+                <a href="../index.html" class="auth-brand">
+                    <img src="../assets/photo.png" alt="Zanzibar University Logo" class="auth-logo">
+                    <div class="auth-brand-text">
+                        <span class="auth-brand-name" data-i18n="brand.university">Zanzibar University</span>
+                        <span class="auth-brand-sub" data-i18n="brand.library">E-Library</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="auth-quote">
+                <i class="bi bi-quote quote-icon"></i>
+                <h2 data-i18n="auth.quoteSignUp">"There is no friend as loyal as a book."</h2>
+                <p data-i18n="auth.quoteSignUpAuthor">— Ernest Hemingway</p>
+            </div>
+
+            <div class="auth-visual-bottom">
+                <div class="auth-trust">
+                    <div class="trust-item">
+                        <i class="bi bi-mortarboard"></i>
+                        <span data-i18n="auth.trustFree">Free for ZU Students</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="bi bi-book-half"></i>
+                        <span data-i18n="auth.trustResources">10,000+ Resources</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="bi bi-clock-history"></i>
+                        <span data-i18n="auth.trustAccess">24/7 Access</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="auth-form-side">
+            <a href="../index.html" class="auth-back-link">
+                <i class="bi bi-arrow-left"></i> <span data-i18n="auth.backToHome">Back to Home</span>
+            </a>
+
+            <div class="auth-header">
+                <h1 data-i18n="auth.createAccount">Create Your Account</h1>
+                <p data-i18n="auth.signUpSubtitle">Join the Zanzibar University E-Library community.</p>
+            </div>
+
+            <div class="social-login">
+                <button type="button" class="social-btn" disabled>
+                    <i class="bi bi-google"></i> Google
+                </button>
+                <button type="button" class="social-btn" disabled>
+                    <i class="bi bi-apple"></i> Apple
+                </button>
+            </div>
+            <p class="social-note"><i class="bi bi-info-circle"></i> <span data-i18n="auth.socialSoon">Social sign-up coming soon</span></p>
+
+            <div class="divider" data-i18n="auth.orSignUpWith">or sign up with email</div>
+
+            <form id="signupForm" novalidate>
+                <div class="input-group">
+                    <input type="text" id="fullname" data-i18n-placeholder="auth.fullName" placeholder="Full Name" autocomplete="name" required>
+                    <i class="bi bi-person"></i>
+                    <span class="error-text" data-i18n="auth.errFullName">Please enter your full name.</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" data-i18n-placeholder="auth.emailAddress" placeholder="Email Address" autocomplete="email" required>
+                    <i class="bi bi-envelope"></i>
+                    <span class="error-text" data-i18n="auth.errEmail">Please enter a valid email address.</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="username" data-i18n-placeholder="auth.username" placeholder="Username" autocomplete="username" required>
+                    <i class="bi bi-at"></i>
+                    <span class="error-text" data-i18n="auth.errUsername">Username must be at least 3 characters.</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" data-i18n-placeholder="auth.password" placeholder="Password" autocomplete="new-password" required>
+                    <i class="bi bi-lock"></i>
+                    <button type="button" class="toggle-password" data-target="password" aria-label="Show password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                    <span class="error-text" data-i18n="auth.errPassword">Password must be at least 8 characters.</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="confirmPassword" data-i18n-placeholder="auth.confirmPassword" placeholder="Confirm Password" autocomplete="new-password" required>
+                    <i class="bi bi-lock-fill"></i>
+                    <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                    <span class="error-text" data-i18n="auth.errPasswordMatch">Passwords do not match.</span>
+                </div>
+
+                <div class="form-options" style="margin-bottom: 24px;">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="termsCheckbox" disabled>
+                        <span>
+                            <span data-i18n="auth.agreeTo">I agree to the</span>
+                            <a href="#" id="openTerms" data-i18n="auth.termsAndConditions">Terms &amp; Conditions</a>
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span data-i18n="auth.createAccountBtn">Create Account</span>
+                    <i class="bi bi-person-plus"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <span data-i18n="auth.alreadyHave">Already have an account?</span>
+                <a href="signin.html" data-i18n="nav.signIn">Sign In</a>
+            </div>
+
+            <div class="auth-meta">
+                <i class="bi bi-info-circle"></i>
+                <span data-i18n="auth.freeForAll">Free for all Zanzibar University students and staff.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TERMS MODAL -->
+    <div class="terms-modal" id="termsModal">
+        <div class="terms-content">
+            <div class="terms-header">
+                <h3 data-i18n="auth.termsTitle">Terms and Conditions</h3>
+                <button class="close-terms" id="closeTerms" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="terms-scroll" id="termsScroll">
+                <h4 data-i18n="auth.terms1Title">1. Acceptance of Terms</h4>
+                <p data-i18n="auth.terms1Body">By creating an account on the Zanzibar University E-Library, you agree to abide by these Terms and Conditions and the University's academic policies.</p>
+                <h4 data-i18n="auth.terms2Title">2. Eligibility</h4>
+                <p data-i18n="auth.terms2Body">Accounts are free for all registered Zanzibar University students, academic staff, and administrative staff.</p>
+                <h4 data-i18n="auth.terms3Title">3. User Accounts</h4>
+                <p data-i18n="auth.terms3Body">You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account.</p>
+                <h4 data-i18n="auth.terms4Title">4. Digital Content Usage</h4>
+                <p data-i18n="auth.terms4Body">All books, journals, and digital assets provided by the ZU Library are for personal, non-commercial academic use only. Redistribution, reproduction, or resale is prohibited.</p>
+                <h4 data-i18n="auth.terms5Title">5. Acceptable Use</h4>
+                <p data-i18n="auth.terms5Body">Users agree to use the platform respectfully. Harassment, plagiarism, unauthorized access, or illegal activity will result in immediate account suspension.</p>
+                <h4 data-i18n="auth.terms6Title">6. Privacy Policy</h4>
+                <p data-i18n="auth.terms6Body">Your personal data will be handled in accordance with Zanzibar University's data protection policy and will not be shared with third parties without your consent.</p>
+                <h4 data-i18n="auth.terms7Title">7. Research Ethics</h4>
+                <p data-i18n="auth.terms7Body">Content accessed through the library must be cited appropriately in academic work, following the standards of your faculty.</p>
+                <h4 data-i18n="auth.terms8Title">8. Limitation of Liability</h4>
+                <p data-i18n="auth.terms8Body">The E-Library is provided "as is." Zanzibar University is not liable for any damages arising from its use or from any interruption in service.</p>
+                <h4 data-i18n="auth.terms9Title">9. Changes to Terms</h4>
+                <p data-i18n="auth.terms9Body">We reserve the right to update these terms at any time. Users will be notified of significant changes.</p>
+                <h4 data-i18n="auth.terms10Title">10. Termination</h4>
+                <p data-i18n="auth.terms10Body">We reserve the right to suspend accounts that violate these terms or the University's code of conduct.</p>
+                <h4 data-i18n="auth.terms11Title">11. Governing Law</h4>
+                <p data-i18n="auth.terms11Body">These terms are governed by the laws of the United Republic of Tanzania and the Revolutionary Government of Zanzibar.</p>
+                <h4 data-i18n="auth.terms12Title">12. Final Agreement</h4>
+                <p data-i18n="auth.terms12Body">By clicking "I Accept," you acknowledge that you have read, understood, and agree to these Terms and Conditions.</p>
+            </div>
+            <div class="terms-footer">
+                <span data-i18n="auth.termsScrollHint">Scroll to the bottom to accept</span>
+                <button class="btn-accept" id="acceptTermsBtn" data-i18n="auth.termsAccept">I Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS OVERLAY -->
+    <div class="success-overlay" id="successOverlay">
+        <i class="bi bi-book flying-book"></i>
+        <div class="success-text">
+            <h2 data-i18n="auth.welcomeCreated">Welcome to ZU E-Library!</h2>
+            <p data-i18n="auth.accountCreated">Your account has been created successfully.</p>
+            <p style="margin-top: 20px; font-size: 14px;" data-i18n="auth.redirectingSignIn">Redirecting to sign in...</p>
+        </div>
+    </div>
+
+    <!-- Script order: main → i18n → auth → loader -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="auth.js"></script>
+    <script src="../assets/js/loader.js"></script>
+
+    <script src="../assets/js/chatbot-language.js"></script>
+<script src="../assets/js/chatbot-knowledge.js"></script>
+<script src="../assets/js/chatbot.js"></script>
+
+</body>
+</html>

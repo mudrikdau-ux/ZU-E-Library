@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | E-Library Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- IMPORTANT: admin.css FIRST, then dashboard.css -->
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <button class="sidebar-toggler" id="sidebarToggler" title="Toggle Sidebar (Ctrl+Shift+S)">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <div class="admin-sidebar-header">
+                <i class="bi bi-shield-lock-fill"></i>
+                <div class="admin-brand-text">
+                    <h2>E-Library</h2>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+
+            <nav class="admin-nav">
+                <span class="admin-nav-label">Main</span>
+                <a href="index.html" class="active"><i class="bi bi-grid-1x2"></i> <span>Dashboard</span></a>
+
+                <span class="admin-nav-label">Library</span>
+                <a href="books.html"><i class="bi bi-book"></i> <span>Book Management</span></a>
+                <a href="users.html"><i class="bi bi-people"></i> <span>User Management</span></a>
+                <a href="borrowings.html"><i class="bi bi-arrow-left-right"></i> <span>Borrowings</span> <span class="badge">5</span></a>
+
+                <span class="admin-nav-label">Insights</span>
+                <a href="analytics.html"><i class="bi bi-bar-chart"></i> <span>Analytics & Reports</span></a>
+
+                <span class="admin-nav-label">System</span>
+                <a href="settings.html"><i class="bi bi-gear"></i> <span>Settings</span></a>
+
+                <a href="signout.html" style="color:#ef4444; margin-top:auto;">
+                    <i class="bi bi-box-arrow-right"></i> <span>Sign Out</span>
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <div class="admin-user">
+                    <img src="../assets/photo.png" alt="Admin">
+                    <div class="admin-user-info">
+                        <h4>Admin Sarah</h4>
+                        <span>Super Admin</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="admin-overlay" id="adminOverlay"></div>
+
+        <!-- ================= MAIN ================= -->
+        <main class="admin-main" id="adminMain">
+
+            <header class="admin-header dash-header">
+                <button class="admin-hamburger" id="adminHamburger"><i class="bi bi-list"></i></button>
+
+                <div class="dash-global-search" id="globalSearchWrap">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search pages, books, users, settings..." autocomplete="off">
+                    <kbd class="search-kbd">Ctrl K</kbd>
+                    <div class="global-search-results" id="globalSearchResults"></div>
+                </div>
+
+                <div class="dash-header-actions">
+                    <button class="dash-icon-btn" id="themeToggleBtn" title="Toggle theme">
+                        <i class="bi bi-moon-stars" id="themeToggleIcon"></i>
+                    </button>
+
+                    <button class="dash-lang-btn" id="langToggleBtn" title="Switch language">
+                        <span id="langLabel">EN</span>
+                    </button>
+
+                    <div class="admin-clock" id="adminClock">
+                        <span id="clockTime">00:00:00</span>
+                        <span style="font-size:10px; opacity:0.7;" id="clockDate">Loading</span>
+                    </div>
+
+                    <button class="admin-icon-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="notif-badge">3</span>
+                    </button>
+
+                    <a href="settings.html" class="dash-profile-chip" title="Account settings">
+                        <img id="dashProfileAvatar" src="../assets/photo.png" alt="Admin">
+                        <div class="dash-profile-meta">
+                            <h4 id="dashProfileName">Admin Sarah</h4>
+                            <span>Super Admin</span>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="admin-content">
+
+                <!-- WELCOME BANNER -->
+                <div class="welcome-banner fade-up">
+                    <div class="welcome-content">
+                        <div class="welcome-time-badge">
+                            <span class="dot"></span>
+                            <span id="greetingText">Good evening</span> · <span data-i18n="liveSession">Live Session</span>
+                        </div>
+                        <h1>Welcome back, <span id="welcomeAdminName">Admin Sarah</span> 👋</h1>
+                        <p data-i18n="welcomeText">Here's what's happening in your library today. You have <strong>5 new borrowings</strong>, <strong>3 returns due</strong>, and <strong>2 new users</strong> this morning.</p>
+                        <div class="welcome-actions">
+                            <a href="books.html" class="admin-btn"><i class="bi bi-plus-circle"></i> <span data-i18n="addNewBook">Add New Book</span></a>
+                            <a href="borrowings.html" class="admin-btn"><i class="bi bi-arrow-left-right"></i> <span data-i18n="viewBorrowings">View Borrowings</span></a>
+                        </div>
+                    </div>
+                    <div class="welcome-illustration" aria-hidden="true">
+                        <i class="bi bi-book-half"></i>
+                    </div>
+                </div>
+
+                <!-- STATS -->
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card fade-up delay-1">
+                        <div class="admin-stat-icon"><i class="bi bi-people"></i></div>
+                        <h3 class="count-up" data-target="12458">0</h3>
+                        <p data-i18n="totalUsers">Total Users</p>
+                        <span class="stat-trend up"><i class="bi bi-arrow-up-right"></i> 2.4%</span>
+                    </div>
+                    <div class="admin-stat-card fade-up delay-2">
+                        <div class="admin-stat-icon"><i class="bi bi-book"></i></div>
+                        <h3 class="count-up" data-target="12500">0</h3>
+                        <p data-i18n="totalBooks">Total Books</p>
+                        <span class="stat-trend up"><i class="bi bi-arrow-up-right"></i> 1.8%</span>
+                    </div>
+                    <div class="admin-stat-card fade-up delay-3">
+                        <div class="admin-stat-icon"><i class="bi bi-arrow-left-right"></i></div>
+                        <h3 class="count-up" data-target="1284">0</h3>
+                        <p data-i18n="activeBorrowings">Active Borrowings</p>
+                        <span class="stat-trend up"><i class="bi bi-arrow-up-right"></i> 5.2%</span>
+                    </div>
+                    <div class="admin-stat-card fade-up delay-4">
+                        <div class="admin-stat-icon" style="background:rgba(239,68,68,0.15); color:var(--admin-danger);">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <h3 class="count-up" data-target="47">0</h3>
+                        <p data-i18n="overdueReturns">Overdue Returns</p>
+                        <span class="stat-trend down"><i class="bi bi-arrow-down-right"></i> 0.9%</span>
+                    </div>
+                </div>
+
+                <!-- TWO COLUMN -->
+                <div class="dash-grid-2">
+
+                    <div class="admin-widget fade-up delay-2">
+                        <div class="admin-widget-header">
+                            <h2 data-i18n="recentBorrowings">Recent Borrowing Activity</h2>
+                            <a href="borrowings.html">View All →</a>
+                        </div>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Book</th>
+                                    <th>Borrowed On</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>Atomic Habits</td>
+                                    <td>Dec 8, 2024</td>
+                                    <td>Dec 22, 2024</td>
+                                    <td><span class="admin-badge badge-success">On Time</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Mary Johnson</td>
+                                    <td>Clean Code</td>
+                                    <td>Dec 5, 2024</td>
+                                    <td>Dec 19, 2024</td>
+                                    <td><span class="admin-badge badge-warning">Due Soon</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Peter Mwangi</td>
+                                    <td>The Psychology of Money</td>
+                                    <td>Nov 28, 2024</td>
+                                    <td>Dec 12, 2024</td>
+                                    <td><span class="admin-badge badge-danger">Overdue</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Kim</td>
+                                    <td>Deep Work</td>
+                                    <td>Dec 9, 2024</td>
+                                    <td>Dec 23, 2024</td>
+                                    <td><span class="admin-badge badge-info">Just Borrowed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="admin-widget fade-up delay-3">
+                        <div class="admin-widget-header">
+                            <h2 data-i18n="liveActivity">Live Activity</h2>
+                            <a href="analytics.html">Reports →</a>
+                        </div>
+                        <ul class="activity-feed">
+                            <li class="activity-item">
+                                <div class="activity-icon success"><i class="bi bi-book"></i></div>
+                                <div class="activity-text">
+                                    <h4>New borrowing requested</h4>
+                                    <p>John Doe requested "Atomic Habits"</p>
+                                    <span>2 min ago</span>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon info"><i class="bi bi-person-plus"></i></div>
+                                <div class="activity-text">
+                                    <h4>New user registered</h4>
+                                    <p>David Ochieng joined the library</p>
+                                    <span>3 hours ago</span>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon warning"><i class="bi bi-clock-history"></i></div>
+                                <div class="activity-text">
+                                    <h4>Return due soon</h4>
+                                    <p>Mary Johnson's "Clean Code" due in 2 days</p>
+                                    <span>Today</span>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon danger"><i class="bi bi-exclamation-triangle"></i></div>
+                                <div class="activity-text">
+                                    <h4>Overdue book alert</h4>
+                                    <p>"The Psychology of Money" was due yesterday</p>
+                                    <span>Yesterday</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <div class="quick-actions-grid fade-up delay-3">
+                    <a href="books.html" class="quick-card">
+                        <div class="quick-icon"><i class="bi bi-plus-circle"></i></div>
+                        <div>
+                            <h3 data-i18n="addNewBook">Add New Book</h3>
+                            <p data-i18n="expandCatalogue">Expand the catalogue</p>
+                        </div>
+                        <i class="bi bi-arrow-right quick-arrow"></i>
+                    </a>
+                    <a href="users.html" class="quick-card">
+                        <div class="quick-icon"><i class="bi bi-person-check"></i></div>
+                        <div>
+                            <h3 data-i18n="manageUsers">Manage Users</h3>
+                            <p data-i18n="reviewAccounts">Review new accounts</p>
+                        </div>
+                        <i class="bi bi-arrow-right quick-arrow"></i>
+                    </a>
+                    <a href="analytics.html" class="quick-card">
+                        <div class="quick-icon"><i class="bi bi-download"></i></div>
+                        <div>
+                            <h3 data-i18n="generateReport">Generate Report</h3>
+                            <p data-i18n="monthlyAnalytics">Monthly library analytics</p>
+                        </div>
+                        <i class="bi bi-arrow-right quick-arrow"></i>
+                    </a>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- NOTIFICATION PANEL -->
+    <div class="notif-overlay" id="notifOverlay"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-panel-header">
+            <h3 data-i18n="notifications">Notifications</h3>
+            <button id="closeNotif"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="notif-list">
+            <div class="notif-item unread">
+                <div class="notif-item-icon"><i class="bi bi-book"></i></div>
+                <div class="notif-item-content">
+                    <h4>New Borrowing Request</h4>
+                    <p>John Doe requested to borrow "Atomic Habits"</p>
+                    <div class="notif-item-time">2 minutes ago</div>
+                </div>
+            </div>
+            <div class="notif-item unread">
+                <div class="notif-item-icon" style="background:rgba(245,158,11,0.15); color:var(--admin-warning);">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <div class="notif-item-content">
+                    <h4>Return Due Soon</h4>
+                    <p>Mary Johnson's book "Clean Code" is due in 2 days</p>
+                    <div class="notif-item-time">1 hour ago</div>
+                </div>
+            </div>
+            <div class="notif-item unread">
+                <div class="notif-item-icon" style="background:rgba(59,130,246,0.15); color:var(--admin-info);">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <div class="notif-item-content">
+                    <h4>New User Registered</h4>
+                    <p>David Ochieng created a new account</p>
+                    <div class="notif-item-time">3 hours ago</div>
+                </div>
+            </div>
+            <div class="notif-item">
+                <div class="notif-item-icon" style="background:rgba(239,68,68,0.15); color:var(--admin-danger);">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <div class="notif-item-content">
+                    <h4>Overdue Book Alert</h4>
+                    <p>"The Psychology of Money" was due yesterday</p>
+                    <div class="notif-item-time">Yesterday</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

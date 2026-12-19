@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zanzibar University E-Library | Welcome to Knowledge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+
+    <!-- E-Library AI Assistant styles -->
+    <link rel="stylesheet" href="assets/css/chatbot.css">
+
+    <!-- Inject Global 3D Loader -->
+    <script src="assets/js/loader.js"></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <div class="brand-text">
+                    <span class="brand-title" data-i18n="brand.university">Zanzibar University</span>
+                    <span class="brand-sub" data-i18n="brand.library">E-Library</span>
+                </div>
+            </a>
+
+            <div class="header-actions">
+                <button class="lang-btn" id="langToggle" title="Switch language">
+                    <i class="bi bi-globe"></i> <span>EN</span>
+                </button>
+                <a href="auth/signin.html" class="btn btn-outline" data-i18n="nav.signIn">Sign In</a>
+                <a href="auth/signup.html" class="btn btn-primary" data-i18n="nav.signUp">Sign Up</a>
+
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIDEBAR MENU -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="brand">
+                <i class="bi bi-book-half"></i>
+                <span class="brand-title" data-i18n="brand.short">ZU E-Library</span>
+            </a>
+            <button class="close-btn" id="closeMenu" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html" class="active"><i class="bi bi-house"></i> <span data-i18n="nav.home">Home</span></a>
+            <a href="about.html"><i class="bi bi-info-circle"></i> <span data-i18n="nav.about">About Library</span></a>
+            <a href="explore.html"><i class="bi bi-journal-bookmark"></i> <span data-i18n="nav.explore">Explore Books</span></a>
+            <a href="categories.html"><i class="bi bi-grid"></i> <span data-i18n="nav.categories">Categories</span></a>
+            <a href="services.html"><i class="bi bi-calendar-event"></i> <span data-i18n="nav.services">Library Services</span></a>
+            <a href="ai.html"><i class="bi bi-robot"></i> <span data-i18n="nav.ai">Study with AI</span> <span class="badge-new" data-i18n="nav.new">New</span></a>
+            <a href="contact.html"><i class="bi bi-envelope"></i> <span data-i18n="nav.contact">Contact Us</span></a>
+            <div class="nav-divider"></div>
+            <a href="auth/signin.html"><i class="bi bi-box-arrow-in-right"></i> <span data-i18n="nav.signIn">Sign In</span></a>
+            <a href="auth/signup.html"><i class="bi bi-person-plus"></i> <span data-i18n="nav.createAccount">Create Account</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <i class="bi bi-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeSwitch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="bi bi-moon-stars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="hero">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Zanzibar University Library">
+                <div class="hero-overlay"></div>
+            </div>
+
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span class="dot"></span> <span data-i18n="home.badge">Zanzibar University · Digital Library</span>
+                    </div>
+                    <h1><span data-i18n="home.heroTitle">Welcome to</span> <br><span data-i18n="home.heroTitleSpan">ZU E-Library</span></h1>
+                    <p data-i18n="home.heroDesc">Your gateway to academic knowledge. Discover thousands of books, journals and research materials curated for Zanzibar University students and staff.</p>
+
+                    <!-- ADVANCED SEARCH -->
+                    <div class="advanced-search" id="advancedSearch">
+                        <div class="search-filters">
+                            <select id="searchCategory">
+                                <option value="" data-i18n="explore.allCategories">All Categories</option>
+                                <option value="education">Education</option>
+                                <option value="technology">Technology</option>
+                                <option value="business">Business</option>
+                                <option value="literature">Literature</option>
+                                <option value="science">Science</option>
+                                <option value="history">History</option>
+                                <option value="islamic-studies">Islamic Studies</option>
+                                <option value="medicine">Medicine &amp; Health</option>
+                            </select>
+                            <select id="searchFormat">
+                                <option value="" data-i18n="explore.allFormats">All Formats</option>
+                                <option value="ebook">E-Book</option>
+                                <option value="audiobook">Audiobook</option>
+                                <option value="journal">Journal</option>
+                            </select>
+                        </div>
+                        <div class="search-input-group">
+                            <i class="bi bi-search"></i>
+                            <input type="text" id="mainSearch" data-i18n-placeholder="home.searchPlaceholder" placeholder="Search by book title, author, ISBN, or keyword..." autocomplete="off">
+                            <button class="btn btn-primary" id="searchBtn" data-i18n="home.searchBtn">Search</button>
+                        </div>
+
+                        <!-- SEARCH RESULTS DROPDOWN -->
+                        <div class="search-results-panel" id="searchResultsPanel" aria-live="polite"></div>
+                    </div>
+
+                    <div class="hero-quick-links">
+                        <span data-i18n="home.popular">Popular:</span>
+                        <button class="quick-chip" data-search="Research Methods" data-i18n="home.chipResearch">Research Methods</button>
+                        <button class="quick-chip" data-search="Kiswahili Literature" data-i18n="home.chipKiswahili">Kiswahili Literature</button>
+                        <button class="quick-chip" data-search="Islamic Finance" data-i18n="home.chipIslamic">Islamic Finance</button>
+                        <button class="quick-chip" data-search="Computer Science" data-i18n="home.chipCS">Computer Science</button>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="glow-book">
+                        <img src="assets/photo.png" alt="Open Book">
+                        <div class="glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK PREVIEW OF BOOKS -->
+        <section class="section preview-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2><span class="accent-bar"></span> <span data-i18n="home.recentlyAdded">Recently Added</span></h2>
+                        <p data-i18n="home.recentlyDesc">A quick preview of what's new in our collection.</p>
+                    </div>
+                    <a href="explore.html" class="btn btn-outline">
+                        <span data-i18n="home.browseCatalogue">Browse Full Catalogue</span> <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="books-grid">
+                    <div class="book-card" data-title="Research Methods for University Students" data-category="education">
+                        <div class="book-cover"><img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Research Methods"></div>
+                        <div class="book-info">
+                            <h4>Research Methods for University Students</h4><p>Prof. A. Mwinyi</p>
+                            <div class="book-meta">
+                                <span class="rating"><i class="bi bi-star-fill"></i> 4.9</span>
+                                <button class="btn-text view-details-btn" data-i18n="home.viewDetails">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="book-card" data-title="Uchambuzi wa Fasihi ya Kiswahili" data-category="literature">
+                        <div class="book-cover"><img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=400&q=80" alt="Fasihi ya Kiswahili"></div>
+                        <div class="book-info">
+                            <h4>Uchambuzi wa Fasihi ya Kiswahili</h4><p>Dr. S. Abdulrahman</p>
+                            <div class="book-meta">
+                                <span class="rating"><i class="bi bi-star-fill"></i> 4.8</span>
+                                <button class="btn-text view-details-btn" data-i18n="home.viewDetails">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="book-card" data-title="Islamic Finance: Theory and Practice" data-category="business">
+                        <div class="book-cover"><img src="https://images.unsplash.com/photo-1592496431122-2349e0fbc666?auto=format&fit=crop&w=400&q=80" alt="Islamic Finance"></div>
+                        <div class="book-info">
+                            <h4>Islamic Finance: Theory and Practice</h4><p>Dr. H. Al-Busaidi</p>
+                            <div class="book-meta">
+                                <span class="rating"><i class="bi bi-star-fill"></i> 4.7</span>
+                                <button class="btn-text view-details-btn" data-i18n="home.viewDetails">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="book-card" data-title="Introduction to Computer Science" data-category="technology">
+                        <div class="book-cover"><img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=80" alt="Computer Science"></div>
+                        <div class="book-info">
+                            <h4>Introduction to Computer Science</h4><p>Dr. F. Juma</p>
+                            <div class="book-meta">
+                                <span class="rating"><i class="bi bi-star-fill"></i> 4.8</span>
+                                <button class="btn-text view-details-btn" data-i18n="home.viewDetails">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <i class="bi bi-book-half"></i>
+                    <span class="brand-title" data-i18n="brand.short">ZU E-Library</span>
+                </a>
+                <p data-i18n="footer.about">Zanzibar University Digital Library — empowering students and researchers with open access to knowledge.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                <a href="index.html" data-i18n="nav.home">Home</a>
+                <a href="about.html" data-i18n="nav.about">About Library</a>
+                <a href="explore.html" data-i18n="nav.explore">Explore Books</a>
+                <a href="categories.html" data-i18n="nav.categories">Categories</a>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer.support">Support</h4>
+                <a href="contact.html" data-i18n="nav.contact">Contact Us</a>
+                <a href="#" data-i18n="footer.helpCenter">Help Center</a>
+                <a href="#" data-i18n="footer.terms">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer.copyright">&copy; 2024 Zanzibar University E-Library. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- LOGIN REQUIRED MODAL -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal"><i class="bi bi-x-lg"></i></button>
+            <div class="modal-icon"><i class="bi bi-shield-lock"></i></div>
+            <h2 data-i18n="home.signInRequired">Sign In Required</h2>
+            <p data-i18n="home.signInRequiredDesc">You need a Zanzibar University account to view book details and start reading. Join E-Library for free to unlock full access.</p>
+            <div class="modal-actions">
+                <a href="auth/signin.html" class="btn btn-outline" style="color:var(--text-main); border-color:var(--glass-border);" data-i18n="nav.signIn">Sign In</a>
+                <a href="auth/signup.html" class="btn btn-primary" data-i18n="home.createAccount">Create Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core scripts -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/home.js"></script>
+
+    <!-- E-Library AI Assistant scripts -->
+    <script src="assets/js/chatbot-language.js"></script>
+    <script src="assets/js/chatbot-knowledge.js"></script>
+    <script src="assets/js/chatbot.js"></script>
+</body>
+</html>

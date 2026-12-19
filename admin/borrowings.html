@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrowings | E-Library Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="borrowings.css">
+</head>
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <button class="sidebar-toggler" id="sidebarToggler" title="Toggle Sidebar (Ctrl+Shift+S)">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <div class="admin-sidebar-header">
+                <i class="bi bi-shield-lock-fill"></i>
+                <div class="admin-brand-text">
+                    <h2>E-Library</h2>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+
+            <nav class="admin-nav">
+                <span class="admin-nav-label">Main</span>
+                <a href="index.html"><i class="bi bi-grid-1x2"></i> <span>Dashboard</span></a>
+
+                <span class="admin-nav-label">Library</span>
+                <a href="books.html"><i class="bi bi-book"></i> <span>Book Management</span></a>
+                <a href="users.html"><i class="bi bi-people"></i> <span>User Management</span></a>
+                <a href="borrowings.html" class="active"><i class="bi bi-arrow-left-right"></i> <span>Borrowings</span> <span class="badge" id="navActiveCount">0</span></a>
+
+                <span class="admin-nav-label">Insights</span>
+                <a href="analytics.html"><i class="bi bi-bar-chart"></i> <span>Analytics & Reports</span></a>
+
+                <span class="admin-nav-label">System</span>
+                <a href="settings.html"><i class="bi bi-gear"></i> <span>Settings</span></a>
+
+                <a href="signout.html" style="color:#ef4444; margin-top:auto;">
+                    <i class="bi bi-box-arrow-right"></i> <span>Sign Out</span>
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <div class="admin-user">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Admin">
+                    <div class="admin-user-info">
+                        <h4>Admin Sarah</h4>
+                        <span>Super Admin</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="admin-overlay" id="adminOverlay"></div>
+
+        <!-- ================= MAIN ================= -->
+        <main class="admin-main" id="adminMain">
+
+            <header class="admin-header borrowings-header">
+                <button class="admin-hamburger" id="adminHamburger"><i class="bi bi-list"></i></button>
+
+                <div class="borrowings-title-block">
+                    <h1>Borrowings</h1>
+                    <p>Track loans, returns, and overdue books in real time.</p>
+                </div>
+
+                <div class="dash-header-actions">
+                    <button class="dash-icon-btn" id="themeToggleBtn" title="Toggle theme">
+                        <i class="bi bi-moon-stars" id="themeToggleIcon"></i>
+                    </button>
+
+                    <button class="dash-lang-btn" id="langToggleBtn" title="Switch language">
+                        <span id="langLabel">EN</span>
+                    </button>
+
+                    <button class="admin-icon-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="notif-badge">3</span>
+                    </button>
+
+                    <a href="settings.html" class="dash-profile-chip" title="Account settings">
+                        <img id="dashProfileAvatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Admin">
+                        <div class="dash-profile-meta">
+                            <h4 id="dashProfileName">Admin Sarah</h4>
+                            <span>Super Admin</span>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <div class="admin-content">
+
+                <!-- BREADCRUMB + ACTIONS -->
+                <div class="borrowings-toprow fade-up">
+                    <nav class="borrowings-breadcrumb">
+                        <a href="index.html"><i class="bi bi-house-door"></i> Dashboard</a>
+                        <i class="bi bi-chevron-right"></i>
+                        <span>Borrowings</span>
+                    </nav>
+
+                    <div class="borrowings-toprow-actions">
+                        <button class="borrowings-btn borrowings-btn-primary" id="addBorrowingTopBtn">
+                            <i class="bi bi-plus-lg"></i> New Borrowing
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STATS -->
+                <div class="borrowings-stats-grid">
+                    <div class="borrowings-stat-card fade-up delay-1">
+                        <div class="borrowings-stat-icon"><i class="bi bi-arrow-left-right"></i></div>
+                        <div>
+                            <h3 id="statActive" class="borrowings-stat-number">0</h3>
+                            <p>Active Borrowings</p>
+                        </div>
+                    </div>
+                    <div class="borrowings-stat-card fade-up delay-2">
+                        <div class="borrowings-stat-icon" style="background:rgba(239,68,68,0.15); color:var(--admin-danger);">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <div>
+                            <h3 id="statOverdue" class="borrowings-stat-number">0</h3>
+                            <p>Overdue Returns</p>
+                        </div>
+                    </div>
+                    <div class="borrowings-stat-card fade-up delay-3">
+                        <div class="borrowings-stat-icon" style="background:rgba(245,158,11,0.15); color:var(--admin-warning);">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div>
+                            <h3 id="statDueSoon" class="borrowings-stat-number">0</h3>
+                            <p>Due Within 3 Days</p>
+                        </div>
+                    </div>
+                    <div class="borrowings-stat-card fade-up delay-4">
+                        <div class="borrowings-stat-icon" style="background:rgba(16,185,129,0.15); color:var(--admin-primary);">
+                            <i class="bi bi-check2-circle"></i>
+                        </div>
+                        <div>
+                            <h3 id="statReturnedToday" class="borrowings-stat-number">0</h3>
+                            <p>Returned Today</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABS -->
+                <div class="borrowings-tabs fade-up delay-2">
+                    <button class="borrowings-tab active" data-tab="active">
+                        <i class="bi bi-hourglass-split"></i> Active
+                        <span class="borrowings-tab-count" id="tabActiveCount">0</span>
+                    </button>
+                    <button class="borrowings-tab" data-tab="history">
+                        <i class="bi bi-clock-history"></i> History
+                        <span class="borrowings-tab-count" id="tabHistoryCount">0</span>
+                    </button>
+                </div>
+
+                <!-- TOOLBAR -->
+                <div class="borrowings-toolbar fade-up delay-2">
+                    <div class="borrowings-search">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="borrowSearchInput" placeholder="Search by member, book, ID..." autocomplete="off">
+                    </div>
+
+                    <div class="borrowings-filters">
+                        <select id="filterStatus" class="borrowings-select">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="overdue">Overdue</option>
+                            <option value="due-soon">Due Soon</option>
+                            <option value="returned">Returned</option>
+                        </select>
+
+                        <select id="filterMember" class="borrowings-select">
+                            <option value="all">All Members</option>
+                        </select>
+
+                        <button class="borrowings-btn borrowings-btn-primary" id="addBorrowingBtn">
+                            <i class="bi bi-plus-lg"></i> New Borrowing
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ACTIVE CHIPS -->
+                <div class="borrowings-active-filters" id="activeFilters" style="display:none;"></div>
+
+                <!-- TABLE -->
+                <div class="borrowings-table-wrap fade-up delay-3">
+                    <div class="borrowings-table-header">
+                        <h2 id="tableTitle">Active Borrowings</h2>
+                        <span class="borrowings-count" id="borrowingsCountLabel">Loading...</span>
+                    </div>
+
+                    <div class="borrowings-table-scroll">
+                        <table class="borrowings-table">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Book</th>
+                                    <th>Borrowed</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="borrowingsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- EMPTY -->
+                    <div class="borrowings-empty" id="borrowingsEmptyState" style="display:none;">
+                        <div class="borrowings-empty-icon"><i class="bi bi-arrow-left-right"></i></div>
+                        <h3>No borrowings found</h3>
+                        <p>Try adjusting your search or filters.</p>
+                        <button class="borrowings-btn borrowings-btn-outline" id="emptyClearBtn">
+                            <i class="bi bi-x-lg"></i> Clear Filters
+                        </button>
+                    </div>
+
+                    <!-- PAGINATION -->
+                    <div class="borrowings-pagination" id="borrowingsPagination">
+                        <button class="page-btn" id="prevPageBtn" title="Previous"><i class="bi bi-chevron-left"></i></button>
+                        <span class="page-info" id="pageInfo">Page 1 of 1</span>
+                        <button class="page-btn" id="nextPageBtn" title="Next"><i class="bi bi-chevron-right"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ============ NEW BORROWING MODAL ============ -->
+    <div class="borrowings-modal-overlay" id="newBorrowingOverlay">
+        <div class="borrowings-modal" role="dialog" aria-modal="true">
+            <button class="borrowings-modal-close" id="newBorrowingClose"><i class="bi bi-x-lg"></i></button>
+
+            <div class="borrowings-modal-header">
+                <div class="borrowings-modal-avatar-icon"><i class="bi bi-arrow-left-right"></i></div>
+                <div class="borrowings-modal-headinfo">
+                    <h2>New Borrowing</h2>
+                    <p>Assign a book to a member and set a due date.</p>
+                </div>
+            </div>
+
+            <form id="newBorrowingForm" class="borrowings-form" novalidate>
+                <div class="borrowings-form-group">
+                    <label>Member <span class="req">*</span></label>
+                    <select id="nbMember" required></select>
+                    <small class="form-error" data-for="nbMember"></small>
+                </div>
+                <div class="borrowings-form-group">
+                    <label>Book <span class="req">*</span></label>
+                    <select id="nbBook" required></select>
+                    <small class="form-error" data-for="nbBook"></small>
+                </div>
+                <div class="borrowings-form-row">
+                    <div class="borrowings-form-group">
+                        <label>Borrow Date</label>
+                        <input type="date" id="nbBorrowDate">
+                    </div>
+                    <div class="borrowings-form-group">
+                        <label>Due Date <span class="req">*</span></label>
+                        <input type="date" id="nbDueDate" required>
+                        <small class="form-error" data-for="nbDueDate"></small>
+                    </div>
+                </div>
+                <div class="borrowings-form-info" id="nbInfoBox" style="display:none;"></div>
+                <div class="borrowings-form-actions">
+                    <button type="button" class="borrowings-btn borrowings-btn-outline" id="newBorrowingCancel">Cancel</button>
+                    <button type="submit" class="borrowings-btn borrowings-btn-primary" id="newBorrowingSubmit">
+                        <i class="bi bi-check-lg"></i> <span>Create Borrowing</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ RETURN CONFIRM MODAL ============ -->
+    <div class="borrowings-modal-overlay" id="returnConfirmOverlay">
+        <div class="borrowings-confirm" role="dialog" aria-modal="true">
+            <div class="borrowings-confirm-icon success">
+                <i class="bi bi-check2-circle"></i>
+            </div>
+            <h3>Confirm return?</h3>
+            <p id="returnConfirmMessage">This will mark the book as returned and increase available copies.</p>
+            <div class="borrowings-confirm-actions">
+                <button class="borrowings-btn borrowings-btn-outline" id="returnCancelBtn">Cancel</button>
+                <button class="borrowings-btn borrowings-btn-primary" id="returnConfirmBtn">
+                    <i class="bi bi-check-lg"></i> Confirm Return
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ EXTEND DUE DATE MODAL ============ -->
+    <div class="borrowings-modal-overlay" id="extendOverlay">
+        <div class="borrowings-modal" role="dialog" aria-modal="true" style="max-width:460px;">
+            <button class="borrowings-modal-close" id="extendClose"><i class="bi bi-x-lg"></i></button>
+
+            <div class="borrowings-modal-header">
+                <div class="borrowings-modal-avatar-icon"><i class="bi bi-calendar-plus"></i></div>
+                <div class="borrowings-modal-headinfo">
+                    <h2>Extend Due Date</h2>
+                    <p id="extendBookTitle">—</p>
+                </div>
+            </div>
+
+            <div class="extend-options">
+                <button class="extend-option" data-days="7">
+                    <strong>+7 days</strong>
+                    <span>One week</span>
+                </button>
+                <button class="extend-option" data-days="14">
+                    <strong>+14 days</strong>
+                    <span>Two weeks</span>
+                </button>
+                <button class="extend-option" data-days="21">
+                    <strong>+21 days</strong>
+                    <span>Three weeks</span>
+                </button>
+            </div>
+
+            <div class="borrowings-form-actions" style="margin-top:6px;">
+                <button type="button" class="borrowings-btn borrowings-btn-outline" id="extendCancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ DELETE CONFIRM MODAL ============ -->
+    <div class="borrowings-modal-overlay" id="deleteConfirmOverlay">
+        <div class="borrowings-confirm" role="dialog" aria-modal="true">
+            <div class="borrowings-confirm-icon">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <h3>Delete this record?</h3>
+            <p id="deleteConfirmMessage">This action cannot be undone.</p>
+            <div class="borrowings-confirm-actions">
+                <button class="borrowings-btn borrowings-btn-outline" id="deleteCancelBtn">Cancel</button>
+                <button class="borrowings-btn borrowings-btn-danger" id="deleteConfirmBtn">
+                    <i class="bi bi-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION PANEL -->
+    <div class="notif-overlay" id="notifOverlay"></div>
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-panel-header">
+            <h3>Notifications</h3>
+            <button id="closeNotif"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="notif-list">
+            <div class="notif-item unread">
+                <div class="notif-item-icon"><i class="bi bi-book"></i></div>
+                <div class="notif-item-content">
+                    <h4>New Borrowing Request</h4>
+                    <p>John Doe requested to borrow "Atomic Habits"</p>
+                    <div class="notif-item-time">2 minutes ago</div>
+                </div>
+            </div>
+            <div class="notif-item unread">
+                <div class="notif-item-icon" style="background:rgba(245,158,11,0.15); color:var(--admin-warning);">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <div class="notif-item-content">
+                    <h4>Return Due Soon</h4>
+                    <p>Mary Johnson's book "Clean Code" is due in 2 days</p>
+                    <div class="notif-item-time">1 hour ago</div>
+                </div>
+            </div>
+            <div class="notif-item unread">
+                <div class="notif-item-icon" style="background:rgba(59,130,246,0.15); color:var(--admin-info);">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <div class="notif-item-content">
+                    <h4>New User Registered</h4>
+                    <p>David Ochieng created a new account</p>
+                    <div class="notif-item-time">3 hours ago</div>
+                </div>
+            </div>
+            <div class="notif-item">
+                <div class="notif-item-icon" style="background:rgba(239,68,68,0.15); color:var(--admin-danger);">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <div class="notif-item-content">
+                    <h4>Overdue Book Alert</h4>
+                    <p>"The Psychology of Money" was due yesterday</p>
+                    <div class="notif-item-time">Yesterday</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="borrowings.js"></script>
+</body>
+</html>
